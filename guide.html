@@ -23,6 +23,13 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,226,
 h2{font-size:19px;margin:44px 0 14px;padding-left:14px;border-left:4px solid var(--marker);line-height:1.6}
 h3{font-size:16px;margin:26px 0 8px;color:var(--marker)}
 p{margin:0 0 14px}
+.sepbox{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin:0 0 14px}
+.sepline{display:flex;align-items:center;gap:8px;font-size:15px;flex-wrap:wrap;margin-bottom:10px}
+.sepline:last-child{margin-bottom:0}
+.sepline em{font-style:normal;font-size:12.5px;color:var(--sub);margin-left:auto}
+.sep{font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--marker);
+  color:var(--ink);font-weight:700;border-radius:5px;padding:1px 9px;font-size:15px;
+  display:inline-block;min-width:28px;text-align:center}
 .url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:var(--marker);
   background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px;
   word-break:break-all;text-align:center;letter-spacing:.04em}
@@ -57,7 +64,7 @@ th{color:var(--sub);font-weight:600;font-size:13px}
 <h2>1　アプリを開く</h2>
 
 <p>このアドレスを開きます。</p>
-<p class="url">https://rinakuzuba.github.io/20260819card/</p>
+<p class="url">＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
 
 <div class="big" style="margin-bottom:14px">
 <p style="margin-bottom:0"><b>最初の1回だけ、通信できる場所で開いてください。</b>
@@ -84,7 +91,15 @@ Chromeで開いて、右上の「…」→「ホーム画面に追加」また�
 <p><span class="tabname">登録</span> タブで、問題と答えを書いて <span class="btn">この問題を登録する</span> を押すだけです。</p>
 
 <h3>まとめて入れる</h3>
-<p>同じ <span class="tabname">登録</span> タブの下のほうに「まとめて登録」があります。1行に1問ずつ、<b>問題と答えのあいだをTabキーで区切って</b>書きます。表計算ソフトの2列をコピーして貼りつけてもかまいません。</p>
+<p>同じ <span class="tabname">登録</span> タブの下のほうに「まとめて登録」があります。1行に1問ずつ書きます。表計算ソフトの2列をコピーして貼りつけてもかまいません。</p>
+
+<p><b>問題と答えのあいだには、区切りを入れます。</b>どちらでもかまいません。</p>
+<div class="sepbox">
+  <div class="sepline"><span>光合成の場は？</span><i class="sep">→|</i><span>葉緑体</span><em>Tabキーを押す</em></div>
+  <div class="sepline"><span>光合成の場は？</span><i class="sep">,</i><span>葉緑体</span><em>半角カンマ</em></div>
+</div>
+<p class="a">入力欄の中で <b>Tabキー</b> を押すと、区切りが入ります。<br>
+カンマを使うときは、上の <b class="sep">,</b> と同じ文字です。日本語の「、」や全角の「，」と見た目が似ているので気をつけてください（まちがえても登録できることが多いですが、うまくいかないときはここを疑ってください）。</p>
 <p>書いたら <span class="btn">内容を確認する</span> を押します。<b>この時点ではまだ登録されていません。</b>確認の画面が出て、1行ずつどう読み取られたかが表示されます。</p>
 
 <table>
@@ -156,6 +171,9 @@ Chromeで開いて、右上の「…」→「ホーム画面に追加」また�
 
 <p class="q">Q. 同じ問題ばかり出てくる</p>
 <p class="a">問題の数が少ないときは、そうなります。増えれば散らばります。また「できなかった」が続いている問題は、わざと多く出しています。</p>
+
+<p class="q">Q. まとめて登録で「読み取れず」ばかり出る</p>
+<p class="a">区切りが入っていません。入力欄の中で <b>Tabキー</b> を押すか、<b class="sep">,</b>（半角カンマ）を入れてください。</p>
 
 <p class="q">Q. 押しまちがえた</p>
 <p class="a">気にしなくて大丈夫です。最近の何回かをまとめて見ているので、1回のミスはすぐ薄まります。</p>
