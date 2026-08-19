@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>暗記カード</title>
+<meta name="theme-color" content="#101C2E">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="暗記カード">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+:root{
+  --ink:#101C2E; --ink2:#182842; --ink3:#22364F;
+  --line:rgba(255,255,255,.13);
+  --paper:#FBF9F3; --paper-ink:#16202E; --paper-sub:#5C6673;
+  --marker:#FFE24B; --ok:#4CD3A0; --ng:#FF7A6B;
+  --text:#E8EDF4; --sub:#93A3B8;
+  --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --mincho:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:
+    radial-gradient(120% 60% at 50% -10%, #1D3050 0%, transparent 60%),
+    var(--ink);
+  color:var(--text); font-family:var(--sans);
+  -webkit-text-size-adjust:100%;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+.wrap{max-width:600px;margin:0 auto;padding:0 14px 90px}
+
+/* header */
+#update{position:sticky;top:0;z-index:30;display:none;align-items:center;gap:10px;
+  background:var(--marker);color:var(--ink);font-size:12.5px;font-weight:700;
+  padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+#update.show{display:flex}
+#update button{margin-left:auto;background:var(--ink);color:var(--marker);
+  font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;white-space:nowrap}
+header{
+  position:sticky;top:0;z-index:20;
+  padding-top:env(safe-area-inset-top);
+  background:rgba(16,28,46,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.hbar{max-width:600px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.subject{font-weight:700;font-size:15px;letter-spacing:.02em;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subject small{display:block;font-weight:400;font-size:11px;color:var(--sub);letter-spacing:.06em}
+.hbtn{font-size:12px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--sub)}
+.hbtn:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.hbtn.dirty{color:var(--ink);background:var(--marker);border-color:var(--marker);font-weight:700}
+
+/* tabs */
+nav{display:flex;gap:2px;max-width:600px;margin:0 auto;padding:0 10px 8px}
+nav button{flex:1;font-size:12px;padding:8px 0;color:var(--sub);border-radius:8px;letter-spacing:.08em}
+nav button[aria-selected=true]{color:var(--ink);background:var(--marker);font-weight:700}
+
+/* start screen */
+.start{padding-top:48px;text-align:center}
+.logo{font-family:var(--mincho);font-size:40px;letter-spacing:.22em;margin:0 0 4px;text-indent:.22em}
+.logo em{font-style:normal;background:linear-gradient(transparent 62%, rgba(255,226,75,.42) 62%)}
+.tag{color:var(--sub);font-size:12px;letter-spacing:.18em;margin-bottom:34px}
+.bigbtn{display:block;width:100%;padding:15px;border-radius:var(--r);margin-bottom:10px;
+  border:1px solid var(--line);background:var(--ink2);text-align:left;font-size:14px}
+.bigbtn b{display:block;font-size:15px;margin-bottom:3px}
+.bigbtn span{color:var(--sub);font-size:11.5px}
+.bigbtn.primary{background:var(--marker);color:var(--ink);border-color:var(--marker)}
+.bigbtn.primary span{color:rgba(20,30,46,.7)}
+.shelf{margin:26px 0 0;text-align:left}
+.shelf h3{font-size:11px;letter-spacing:.16em;color:var(--sub);font-weight:600;margin:0 0 8px}
+.shelfitem{display:flex;align-items:center;gap:10px;width:100%;padding:12px 13px;margin-bottom:7px;
+  background:var(--ink2);border:1px solid var(--line);border-radius:12px;text-align:left}
+.shelfitem b{font-size:14px}
+.shelfitem small{display:block;color:var(--sub);font-size:11px;margin-top:2px}
+.shelfitem .del{margin-left:auto;color:var(--sub);font-size:11px;padding:6px}
+
+/* card */
+.card{
+  position:relative;background:var(--paper);color:var(--paper-ink);
+  border-radius:16px;padding:30px 20px 22px;margin-top:14px;z-index:0;
+  box-shadow:0 14px 34px rgba(0,0,0,.35);
+}
+.rings{position:absolute;top:11px;left:0;right:0;display:flex;justify-content:center;gap:26px}
+.rings i{width:9px;height:9px;border-radius:50%;background:#DCD7C9;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.qtext{font-family:var(--mincho);font-size:21px;line-height:1.75;margin:8px 0 0;white-space:pre-wrap;
+  word-break:break-word;position:relative;display:inline-block}
+.qtext.marked::after{content:"";position:absolute;left:-3px;right:-3px;bottom:.18em;height:.5em;
+  background:var(--mk,var(--marker));opacity:.45;z-index:-1;transform-origin:left;animation:sweep .34s ease-out}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.answer{border-top:1px dashed #D6D1C4;margin-top:18px;padding-top:16px;
+  font-size:17px;line-height:1.8;white-space:pre-wrap;word-break:break-word;color:#22303F}
+.answer .lbl{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--paper-sub);display:block;margin-bottom:7px}
+.cardmeta{display:flex;gap:10px;margin-top:16px;font-size:11px;color:var(--paper-sub);flex-wrap:wrap}
+.chip{background:#EEEAE0;border-radius:999px;padding:3px 9px}
+.chip.hot{background:#FFE9E6;color:#B4382A}
+.chip.cool{background:#E4F6EE;color:#1F7A5C}
+
+/* actions */
+.acts{display:flex;gap:10px;margin-top:14px}
+.acts button{flex:1;padding:16px 8px;border-radius:var(--r);font-size:15px;font-weight:700;
+  border:1px solid var(--line);background:var(--ink2)}
+.reveal{background:var(--marker);color:var(--ink);border-color:var(--marker)}
+.bng{color:var(--ng);border-color:rgba(255,122,107,.45)}
+.bok{color:var(--ok);border-color:rgba(76,211,160,.45)}
+.acts small{display:block;font-size:10px;font-weight:400;opacity:.7;margin-top:3px}
+.subacts{display:flex;gap:8px;margin-top:10px;justify-content:center}
+.subacts button{font-size:11.5px;color:var(--sub);padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+
+/* session bar */
+.session{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;color:var(--sub)}
+.bar{flex:1;height:5px;background:var(--ink3);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--marker);width:0;transition:width .3s}
+
+/* generic panel */
+.panel{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-top:14px}
+.panel h3{margin:0 0 12px;font-size:12px;letter-spacing:.14em;color:var(--sub);font-weight:600}
+label.f{display:block;margin-bottom:12px;font-size:12px;color:var(--sub)}
+label.f input,label.f textarea,label.f select{width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;
+  background:var(--ink);border:1px solid var(--line);color:var(--text);font-size:15px}
+label.f textarea{min-height:82px;resize:vertical;line-height:1.6}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.go{width:100%;padding:14px;border-radius:var(--r);background:var(--marker);color:var(--ink);font-weight:700;font-size:15px}
+.ghost{width:100%;padding:12px;border-radius:var(--r);border:1px solid var(--line);color:var(--sub);font-size:13px;margin-top:8px}
+
+/* list */
+.search{width:100%;padding:11px 12px;border-radius:10px;background:var(--ink2);border:1px solid var(--line);font-size:14px}
+.item{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-top:8px}
+.item.off{opacity:.45}
+.item .q{font-family:var(--mincho);font-size:15px;line-height:1.6;word-break:break-word}
+.item .a{font-size:12.5px;color:var(--sub);margin-top:5px;word-break:break-word}
+.item .st{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11px;color:var(--sub);flex-wrap:wrap}
+.rate{font-variant-numeric:tabular-nums;font-weight:700;color:var(--text)}
+.mini{font-size:11px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;color:var(--sub)}
+.mini.on{border-color:var(--marker);color:var(--marker)}
+.empty{text-align:center;color:var(--sub);font-size:13px;padding:44px 10px;line-height:1.9}
+
+/* preview */
+.prow{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border:1px solid var(--line);
+  border-radius:10px;margin-top:7px;background:var(--ink2)}
+.prow .bx{width:20px;height:20px;border-radius:6px;border:1px solid var(--line);flex:none;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;font-weight:700}
+.prow.sel{border-color:rgba(255,226,75,.5)}
+.prow.sel .bx{background:var(--marker);border-color:var(--marker);color:var(--ink)}
+.prow.err{opacity:.5}
+.prow .body{min-width:0;flex:1}
+.prow .pq{font-family:var(--mincho);font-size:14.5px;line-height:1.55;word-break:break-word}
+.prow .pa{font-size:12px;color:var(--sub);margin-top:4px;word-break:break-word}
+.prow .warn{font-size:11px;color:var(--marker);margin-top:5px;word-break:break-word}
+.badge{font-size:10px;padding:2px 7px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.b-new{background:rgba(76,211,160,.18);color:var(--ok)}
+.b-dup{background:rgba(255,255,255,.09);color:var(--sub)}
+.b-cf{background:rgba(255,226,75,.18);color:var(--marker)}
+.b-er{background:rgba(255,122,107,.18);color:var(--ng)}
+.psum{font-size:11.5px;color:var(--sub);margin:4px 0 12px;line-height:1.8}
+.psum b{color:var(--text);font-variant-numeric:tabular-nums}
+.pbar{display:flex;gap:8px;margin-bottom:6px}
+.pbar button{flex:1;font-size:11.5px;padding:8px;border:1px solid var(--line);border-radius:8px;color:var(--sub)}
+.sticky{position:sticky;bottom:0;padding:12px 0 8px;background:linear-gradient(transparent,var(--ink) 36%)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);opacity:0;
+  background:var(--marker);color:var(--ink);font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;
+  transition:.22s;pointer-events:none;z-index:60;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hint{font-size:11px;color:var(--sub);line-height:1.8;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="update"><span>新しいバージョンがあります</span><button id="doUpdate">更新する</button></div>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   memocard — 教科ごとの暗記カード（単一HTML / オフライン動作）
+   データ形式 v1
+   ============================================================ */
+const DAY = 86400000;
+const LS_INDEX = "memocard:v1:index";
+const LS_DECK  = id => "memocard:v1:deck:" + id;
+
+const DEFAULT_SETTINGS = {
+  recentWindow: 10,   // 直近何回で正答率を出すか
+  minAttempts: 3,     // 習得判定に必要な最低試行回数
+  masteryRate: 0.8,   // 習得とみなす正答率
+  masteryFactor: 0.25,// 習得済みの優先度倍率
+  resetDays: 30,      // 正答率リセットまでの日数
+  resetBasis: "lastAnswer", // lastAnswer | created
+  poolSize: 8,        // 上位何件から抽選するか
+  cooldown: 3         // 直近この件数は再出題しない
+};
+
+/* ---------- 状態 ---------- */
+let deck = null;        // {id,subject,createdAt,updatedAt,settings,cards[]}
+let handle = null;      // FileSystemFileHandle（対応環境のみ）
+let dirty = false;      // ファイル未保存か
+let tab = "study";
+let cur = null;         // 出題中カード
+let shown = false;      // 答えを表示中か
+let mark = null;        // 直前の判定（マーカー演出）
+let recent = [];        // 直近出題ID
+let sess = { n:0, ok:0 };
+let filter = "";
+let pending = null;     // 一括登録のプレビュー結果
+
+const FSA = (typeof window.showOpenFilePicker === "function");
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- 出題ロジック（Nodeで21件テスト済み） ---------- */
+function applyReset(card, st, now){
+  if(!(st.resetDays > 0)) return;
+  const span = st.resetDays * DAY;
+  if(st.resetBasis === "created"){
+    const n = Math.floor((now - card.createdAt) / span);
+    if(n >= 1){
+      const b = card.createdAt + n * span;
+      if(card.statsEpoch < b) card.statsEpoch = b;
+    }
+  }else{
+    const h = card.history;
+    const last = h.length ? h[h.length-1].t : card.createdAt;
+    if(now - last > span && card.statsEpoch < now - span) card.statsEpoch = last + 1;
+  }
+}
+function stats(card, st, now){
+  const win = card.history.filter(h => h.t >= card.statsEpoch).slice(-st.recentWindow);
+  const attempts = win.length, correct = win.filter(h => h.ok).length;
+  const lastAll = card.history.length ? card.history[card.history.length-1].t : null;
+  return {
+    attempts, correct,
+    rate: attempts ? correct/attempts : null,
+    daysSinceLast: (now - (lastAll === null ? card.createdAt : lastAll)) / DAY,
+    mastered: attempts >= st.minAttempts && (correct/attempts) >= st.masteryRate
+  };
+}
+function score(card, st, now){
+  if(card.retired) return -1;
+  const s = stats(card, st, now);
+  if(s.attempts === 0) return 100 + Math.min(20, s.daysSinceLast);
+  let v = 40 * (1 - s.rate);
+  v += 20 * Math.min(1, s.daysSinceLast / st.resetDays);
+  if(s.attempts < st.minAttempts) v += 15;
+  if(s.mastered) v *= st.masteryFactor;
+  return v;
+}
+function pickCard(){
+  const st = deck.settings, now = Date.now();
+  const live = deck.cards.filter(c => !c.retired);
+  if(!live.length) return null;
+  live.forEach(c => applyReset(c, st, now));
+  const ranked = live.map(c => ({c, v:score(c, st, now)})).sort((a,b) => b.v - a.v);
+  let cand = ranked.filter(x => !recent.includes(x.c.id));
+  if(!cand.length) cand = ranked;
+  const pool = cand.slice(0, Math.max(1, Math.min(st.poolSize, cand.length)));
+  const w = pool.map(x => Math.max(0.5, x.v));
+  let r = Math.random() * w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<pool.length;i++){ r -= w[i]; if(r <= 0) return pool[i].c; }
+  return pool[pool.length-1].c;
+}
+
+/* ---------- 一括登録の解析と重複検出 ---------- */
+// 表記ゆれを吸収した比較キー（全角半角・空白・末尾の約物を無視）
+function normKey(s){
+  return String(s).normalize("NFKC").replace(/\s+/g,"")
+    .replace(/[?？!！。．、，,.\-―ー]+$/,"").toLowerCase();
+}
+function parseBulk(text){
+  const rows = [];
+  const existing = new Map();
+  deck.cards.forEach(c => { const k = normKey(c.q); if(!existing.has(k)) existing.set(k, c); });
+  const seen = new Set();
+  text.split(/\r?\n/).forEach(line => {
+    if(!line.trim()) return;
+    const ti = line.indexOf("\t");
+    const i = ti >= 0 ? ti : line.indexOf(",");
+    const q = i > 0 ? line.slice(0, i).trim() : "";
+    const a = i > 0 ? line.slice(i + 1).trim() : "";
+    if(!q || !a){ rows.push({raw: line, status: "error", include: false}); return; }
+    const k = normKey(q);
+    let status = "new", other = "";
+    if(existing.has(k)){
+      const e = existing.get(k);
+      if(normKey(e.a) === normKey(a)) status = "dup";
+      else { status = "conflict"; other = e.a; }
+    }else if(seen.has(k)){ status = "dupin"; }
+    seen.add(k);
+    rows.push({q, a, status, other, include: status === "new"});
+  });
+  return rows;
+}
+
+/* ---------- 保存 ---------- */
+function readIndex(){ try{ return JSON.parse(localStorage.getItem(LS_INDEX)) || []; }catch(e){ return []; } }
+function writeIndex(list){ localStorage.setItem(LS_INDEX, JSON.stringify(list)); }
+
+function touch(){
+  if(!deck) return;
+  deck.updatedAt = Date.now();
+  dirty = true;
+  try{
+    localStorage.setItem(LS_DECK(deck.id), JSON.stringify(deck));
+    const list = readIndex().filter(x => x.id !== deck.id);
+    list.unshift({id:deck.id, subject:deck.subject, count:deck.cards.length, updatedAt:deck.updatedAt});
+    writeIndex(list);
+  }catch(e){ toast("端末への保存に失敗しました。ファイルに書き出してください"); }
+}
+function serialize(){ return JSON.stringify(deck, null, 1); }
+
+async function saveFile(){
+  if(!deck) return;
+  const name = (deck.subject || "cards").replace(/[\\/:*?"<>|]/g,"_") + ".json";
+  try{
+    if(FSA){
+      if(!handle){
+        handle = await window.showSaveFilePicker({ suggestedName:name,
+          types:[{description:"暗記カード", accept:{"application/json":[".json"]}}] });
+      }
+      const w = await handle.createWritable();
+      await w.write(serialize()); await w.close();
+    }else{
+      const url = URL.createObjectURL(new Blob([serialize()], {type:"application/json"}));
+      const a = document.createElement("a"); a.href = url; a.download = name; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url), 1500);
+    }
+    dirty = false; render(); toast("ファイルに保存しました");
+  }catch(e){ if(e && e.name !== "AbortError") toast("保存できませんでした"); }
+}
+async function openFile(){
+  try{
+    let text;
+    if(FSA){
+      const [h] = await window.showOpenFilePicker({ types:[{description:"暗記カード", accept:{"application/json":[".json"]}}] });
+      handle = h; text = await (await h.getFile()).text();
+    }else{
+      text = await new Promise((res, rej) => {
+        const i = document.createElement("input"); i.type="file"; i.accept=".json,application/json";
+        i.onchange = () => { const f = i.files[0]; if(!f) return rej({name:"AbortError"});
+          const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsText(f); };
+        i.click();
+      });
+    }
+    loadDeck(JSON.parse(text));
+  }catch(e){ if(e && e.name !== "AbortError") toast("このファイルは読み込めませんでした"); }
+}
+function loadDeck(obj){
+  if(!obj || !Array.isArray(obj.cards)) return toast("暗記カードのファイルではありません");
+  deck = {
+    id: obj.id || uid(),
+    subject: obj.subject || "無題の教科",
+    createdAt: obj.createdAt || Date.now(),
+    updatedAt: obj.updatedAt || Date.now(),
+    settings: Object.assign({}, DEFAULT_SETTINGS, obj.settings || {}),
+    cards: obj.cards.map(c => ({
+      id: c.id || uid(), q: c.q || "", a: c.a || "",
+      createdAt: c.createdAt || Date.now(),
+      statsEpoch: c.statsEpoch || c.createdAt || Date.now(),
+      history: Array.isArray(c.history) ? c.history : [],
+      retired: !!c.retired
+    }))
+  };
+  cur = null; shown = false; recent = []; sess = {n:0, ok:0}; tab = "study"; dirty = false;
+  touch(); dirty = false;
+  render();
+}
+
+/* ---------- 操作 ---------- */
+function next(){ cur = pickCard(); shown = false; mark = null; render(); }
+function answer(ok){
+  if(!cur) return;
+  cur.history.push({t:Date.now(), ok:ok});
+  if(cur.history.length > 60) cur.history = cur.history.slice(-60);
+  sess.n++; if(ok) sess.ok++;
+  recent.unshift(cur.id); recent = recent.slice(0, deck.settings.cooldown);
+  mark = ok ? "ok" : "ng";
+  touch(); render();
+  setTimeout(next, 420);
+}
+function addCard(q, a){
+  const now = Date.now();
+  deck.cards.push({id:uid(), q:q.trim(), a:a.trim(), createdAt:now, statsEpoch:now, history:[], retired:false});
+}
+function toast(m){ const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("show"), 1900); }
+
+/* ---------- 画面 ---------- */
+function render(){
+  const app = document.getElementById("app");
+  app.innerHTML = deck ? shell() : startScreen();
+  bind();
+}
+
+function startScreen(){
+  const list = readIndex();
+  return `<div class="wrap start">
+    <h1 class="logo"><em>暗記</em>カード</h1>
+    <p class="tag">TEACH IT TO YOURSELF</p>
+    <button class="bigbtn primary" data-a="new"><b>新しい教科をつくる</b><span>教科名を決めて、問題を登録します</span></button>
+    <button class="bigbtn" data-a="open"><b>ファイルから開く</b><span>${FSA ? "保存したファイルを直接読み書きします" : "書き出した .json を読み込みます"}</span></button>
+    ${list.length ? `<div class="shelf"><h3>この端末に保存されている教科</h3>${
+      list.map(x => `<button class="shelfitem" data-a="load" data-id="${x.id}">
+        <span><b>${esc(x.subject)}</b><small>${x.count}問 ・ ${new Date(x.updatedAt).toLocaleDateString("ja-JP")} 更新</small></span>
+        <span class="del" data-a="drop" data-id="${x.id}">削除</span></button>`).join("")}</div>` : ""}
+    <p class="hint">${FSA
+      ? "この端末ではファイルへの上書き保存が使えます。教科ごとに1ファイルで管理してください。"
+      : "この端末（スマホ/Safari など）はファイルへの上書き保存に対応していません。学習内容は端末内に自動保存され、ファイルは書き出し（ダウンロード）で残す方式になります。"}</p>
+    <p class="hint"><a href="./guide.html" style="color:var(--marker)">はじめての人はこちら（つかいかた）</a></p>
+  </div>`;
+}
+
+function shell(){
+  const tabs = [["study","学習"],["add","登録"],["list","一覧"],["set","設定"]];
+  return `<header>
+    <div class="hbar">
+      <div class="subject">${esc(deck.subject)}<small>${deck.cards.length}問 ・ 出題対象 ${deck.cards.filter(c=>!c.retired).length}問</small></div>
+      <button class="hbtn ${dirty?"dirty":""}" data-a="save">${dirty ? (FSA?"保存":"書き出し") : "保存済み"}</button>
+      <button class="hbtn" data-a="home">閉じる</button>
+    </div>
+    <nav>${tabs.map(([k,l])=>`<button data-a="tab" data-k="${k}" aria-selected="${tab===k}">${l}</button>`).join("")}</nav>
+  </header>
+  <div class="wrap">${ tab==="study"?viewStudy() : tab==="add"?viewAdd() : tab==="list"?viewList() : viewSet() }</div>`;
+}
+
+function viewStudy(){
+  if(!deck.cards.length) return `<div class="empty">まだ問題がありません。<br>「登録」タブから最初の1問を追加してください。</div>`;
+  if(!cur) cur = pickCard();
+  if(!cur) return `<div class="empty">出題できる問題がありません。<br>「一覧」で出題不要を解除してください。</div>`;
+  const st = deck.settings, now = Date.now(), s = stats(cur, st, now);
+  const chips = [];
+  if(s.attempts === 0) chips.push(`<span class="chip hot">まだ解いていない</span>`);
+  else{
+    chips.push(`<span class="chip">直近${s.attempts}回中${s.correct}正解 ・ ${Math.round(s.rate*100)}%</span>`);
+    if(s.mastered) chips.push(`<span class="chip cool">習得済み（出題を抑制中）</span>`);
+    else if(s.attempts < st.minAttempts) chips.push(`<span class="chip">試行回数が不足</span>`);
+  }
+  chips.push(`<span class="chip">最終 ${s.daysSinceLast < 1 ? "今日" : Math.floor(s.daysSinceLast)+"日前"}</span>`);
+  const mk = mark === "ok" ? "#B6F0D8" : mark === "ng" ? "#FFC9C2" : null;
+  return `
+  <div class="session"><span>この回 ${sess.n}問</span><div class="bar"><i style="width:${sess.n?Math.round(sess.ok/sess.n*100):0}%"></i></div><span>正解 ${sess.ok}</span></div>
+  <div class="card">
+    <div class="rings"><i></i><i></i><i></i></div>
+    <div><span class="qtext ${mark?"marked":""}" ${mk?`style="--mk:${mk}"`:""}>${esc(cur.q)}</span></div>
+    ${shown ? `<div class="answer"><span class="lbl">ANSWER</span>${esc(cur.a)}</div>` : ""}
+    <div class="cardmeta">${chips.join("")}</div>
+  </div>
+  ${shown
+    ? `<div class="acts">
+         <button class="bng" data-a="ng">できなかった<small>優先度を上げる</small></button>
+         <button class="bok" data-a="ok">できた<small>優先度を下げる</small></button>
+       </div>`
+    : `<div class="acts"><button class="reveal" data-a="reveal">答えを見る</button></div>`}
+  <div class="subacts">
+    <button data-a="skip">この問題を飛ばす</button>
+    <button data-a="retire">もう出題しない</button>
+    <button data-a="edit" data-id="${cur.id}">編集</button>
+  </div>
+  <p class="hint">キーボード： Space＝答えを見る ／ 1＝できなかった ／ 2＝できた</p>`;
+}
+
+function viewAdd(){
+  if(pending) return viewPreview();
+  return `<div class="panel"><h3>1問ずつ登録</h3>
+    <label class="f">問題<textarea id="nq" placeholder="例）ミトコンドリアの主な役割は？"></textarea></label>
+    <label class="f">答え<textarea id="na" placeholder="例）好気呼吸によるATP合成"></textarea></label>
+    <button class="go" data-a="addone">この問題を登録する</button></div>
+  <div class="panel"><h3>まとめて登録</h3>
+    <label class="f">1行に1問。問題と答えを タブ か カンマ で区切ります。
+      <textarea id="bulk" style="min-height:130px" placeholder="細胞壁の主成分は？&#9;セルルロース&#10;光合成の場は？&#9;葉緑体"></textarea></label>
+    <button class="go" data-a="preview">内容を確認する</button>
+    <p class="hint">ExcelやGoogleスプレッドシートの2列をコピーして、そのまま貼り付けられます。登録の前に、解釈結果と重複を確認できます。</p></div>`;
+}
+
+function viewPreview(){
+  const c = {new:0, dup:0, dupin:0, conflict:0, error:0};
+  pending.forEach(r => c[r.status]++);
+  const badge = {
+    new:['b-new','新規'], dup:['b-dup','登録済み'], dupin:['b-dup','この中で重複'],
+    conflict:['b-cf','答えが違う'], error:['b-er','読み取れず']
+  };
+  const rows = pending.map((r, i) => {
+    const [cls, lbl] = badge[r.status];
+    if(r.status === "error") return `<div class="prow err"><span class="bx">✓</span><div class="body">
+      <div class="pa">${esc(r.raw)}</div>
+      <div class="warn">問題と答えの区切り（タブ）が見つかりません<span class="badge ${cls}">${lbl}</span></div></div></div>`;
+    return `<div class="prow ${r.include?"sel":""}" data-a="row" data-i="${i}"><span class="bx">✓</span><div class="body">
+      <div class="pq">${esc(r.q)}<span class="badge ${cls}">${lbl}</span></div>
+      <div class="pa">${esc(r.a)}</div>
+      ${r.status==="conflict" ? `<div class="warn">既存の答え：${esc(r.other)}</div>` : ""}
+    </div></div>`;
+  }).join("");
+  const sel = pending.filter(r => r.include).length;
+  return `<div class="panel"><h3>登録内容の確認</h3>
+    <p class="psum">読み取れた行 <b>${pending.length - c.error}</b> ／ 読み取れず <b>${c.error}</b><br>
+      新規 <b>${c.new}</b> ・ 登録済み <b>${c.dup}</b> ・ この中で重複 <b>${c.dupin}</b> ・ 答えが違う <b>${c.conflict}</b></p>
+    <div class="pbar"><button data-a="allon">すべて選ぶ</button><button data-a="alloff">すべて外す</button><button data-a="onlynew">新規だけ</button></div>
+    ${rows}
+    <div class="sticky">
+      <button class="go" id="commit" data-a="commit">選んだ <span id="pcount">${sel}</span> 問を登録する</button>
+      <button class="ghost" data-a="cancelpre">やめて入力に戻る</button>
+    </div>
+    <p class="hint">「答えが違う」は、同じ問題が別の答えで既に登録されている行です。そのまま登録すると学習中に食い違うカードが2枚出ます。<br>
+    行をタップすると、登録する・しないを切り替えられます。</p></div>`;
+}
+
+function viewList(){
+  const st = deck.settings, now = Date.now();
+  const f = filter.trim();
+  const rows = deck.cards
+    .filter(c => !f || c.q.includes(f) || c.a.includes(f))
+    .map(c => {
+      applyReset(c, st, now);
+      const s = stats(c, st, now);
+      return `<div class="item ${c.retired?"off":""}">
+        <div class="q">${esc(c.q)}</div><div class="a">${esc(c.a)}</div>
+        <div class="st">
+          <span class="rate">${s.attempts ? Math.round(s.rate*100)+"%" : "—"}</span>
+          <span>直近${s.attempts}回中${s.correct}正解</span>
+          ${s.mastered?`<span class="chip cool" style="font-size:10px">習得済み</span>`:""}
+          <span style="margin-left:auto"></span>
+          <button class="mini" data-a="edit" data-id="${c.id}">編集</button>
+          <button class="mini ${c.retired?"on":""}" data-a="toggle" data-id="${c.id}">${c.retired?"出題不要":"出題する"}</button>
+          <button class="mini" data-a="delete" data-id="${c.id}">削除</button>
+        </div></div>`;
+    }).join("");
+  return `<div style="margin-top:14px"><input class="search" id="q" placeholder="問題・答えを検索" value="${esc(filter)}"></div>
+    ${rows || `<div class="empty">該当する問題がありません。</div>`}`;
+}
+
+function viewSet(){
+  const s = deck.settings;
+  return `<div class="panel"><h3>教科</h3>
+    <label class="f">教科名<input id="sname" value="${esc(deck.subject)}"></label></div>
+  <div class="panel"><h3>出題の調整</h3>
+    <div class="row">
+      <label class="f">正答率を見る直近回数<input id="s_win" type="number" min="3" max="50" value="${s.recentWindow}"></label>
+      <label class="f">習得とみなす正答率(%)<input id="s_rate" type="number" min="50" max="100" step="5" value="${Math.round(s.masteryRate*100)}"></label>
+    </div>
+    <div class="row">
+      <label class="f">習得判定に必要な回数<input id="s_min" type="number" min="1" max="20" value="${s.minAttempts}"></label>
+      <label class="f">連続再出題を防ぐ件数<input id="s_cd" type="number" min="0" max="20" value="${s.cooldown}"></label>
+    </div>
+    <p class="hint">習得済みの問題は消えるのではなく、出題される確率が約${Math.round(s.masteryFactor*100)}%まで下がります。放置期間が延びると再び上がります。</p></div>
+  <div class="panel"><h3>正答率のリセット</h3>
+    <label class="f">基準<select id="s_basis">
+      <option value="lastAnswer" ${s.resetBasis==="lastAnswer"?"selected":""}>最終解答日から（推奨）</option>
+      <option value="created" ${s.resetBasis==="created"?"selected":""}>登録日から（周期的に繰り返す）</option>
+    </select></label>
+    <label class="f">日数<input id="s_days" type="number" min="0" max="365" value="${s.resetDays}"></label>
+    <p class="hint">最終解答日基準：この日数だけ触らなかった問題は正答率が白紙に戻り、未出題と同じ最優先になります。<br>
+    登録日基準：登録日からこの日数ごとに、学習中でも正答率が切り替わります。0で無効。</p>
+    <button class="go" data-a="saveset">設定を保存する</button></div>
+  <div class="panel"><h3>ファイル</h3>
+    <button class="go" data-a="save">${FSA?"ファイルに保存する":"ファイルに書き出す"}</button>
+    <button class="ghost" data-a="saveas">別のファイルとして保存する</button>
+    <p class="hint">${FSA
+      ? "この端末ではファイルへ直接上書きできます。"
+      : "この端末では上書き保存ができないため、書き出すたびに新しいファイルがダウンロードされます。学習内容自体はこの端末のブラウザに自動保存されています。"}
+      <br>ブラウザのデータを消すと端末内の保存も消えます。定期的にファイルへ書き出してください。</p></div>`;
+}
+
+/* ---------- イベント ---------- */
+function bind(){
+  document.querySelectorAll("[data-a]").forEach(el => el.addEventListener("click", ev => {
+    ev.stopPropagation();
+    const a = el.dataset.a, id = el.dataset.id;
+    if(a === "new"){
+      const name = prompt("教科名を入力してください（例：生物基礎）");
+      if(!name) return;
+      handle = null;
+      loadDeck({id:uid(), subject:name.trim(), createdAt:Date.now(), settings:{...DEFAULT_SETTINGS}, cards:[]});
+      tab = "add"; render(); return;
+    }
+    if(a === "open") return openFile();
+    if(a === "load"){ try{ handle = null; loadDeck(JSON.parse(localStorage.getItem(LS_DECK(id)))); }catch(e){ toast("読み込めませんでした"); } return; }
+    if(a === "drop"){ if(confirm("この端末の保存を削除します。ファイルに書き出していない内容は失われます。")){
+        localStorage.removeItem(LS_DECK(id)); writeIndex(readIndex().filter(x=>x.id!==id)); render(); } return; }
+    if(a === "home"){
+      if(dirty && !confirm("ファイルに未保存の変更があります。閉じますか？（端末内には保存済みです）")) return;
+      deck = null; handle = null; render(); return;
+    }
+    if(a === "save") return saveFile();
+    if(a === "saveas"){ handle = null; return saveFile(); }
+    if(a === "tab"){ if(el.dataset.k !== "add") pending = null; tab = el.dataset.k; render(); return; }
+    if(a === "reveal"){ shown = true; render(); return; }
+    if(a === "ok") return answer(true);
+    if(a === "ng") return answer(false);
+    if(a === "skip"){ recent.unshift(cur.id); recent = recent.slice(0, deck.settings.cooldown); next(); return; }
+    if(a === "retire"){ cur.retired = true; touch(); next(); toast("この問題は出題されなくなりました"); return; }
+    if(a === "toggle"){ const c = deck.cards.find(x=>x.id===id); c.retired = !c.retired; touch(); render(); return; }
+    if(a === "delete"){ if(confirm("この問題を削除します。よろしいですか？")){
+        deck.cards = deck.cards.filter(x=>x.id!==id); if(cur && cur.id===id) cur = null; touch(); render(); } return; }
+    if(a === "edit"){
+      const c = deck.cards.find(x=>x.id===id); if(!c) return;
+      const q = prompt("問題", c.q); if(q === null) return;
+      const ans = prompt("答え", c.a); if(ans === null) return;
+      c.q = q.trim(); c.a = ans.trim(); touch(); render(); return;
+    }
+    if(a === "addone"){
+      const q = document.getElementById("nq").value, ans = document.getElementById("na").value;
+      if(!q.trim() || !ans.trim()) return toast("問題と答えの両方を入力してください");
+      const hit = deck.cards.find(c => normKey(c.q) === normKey(q));
+      if(hit && !confirm("同じ問題が既に登録されています。\n\n既存の答え：" + hit.a + "\n\nこのまま登録しますか？")) return;
+      addCard(q, ans); touch();
+      document.getElementById("nq").value = ""; document.getElementById("na").value = "";
+      document.getElementById("nq").focus(); toast("登録しました（全" + deck.cards.length + "問）"); render(); return;
+    }
+    if(a === "preview"){
+      const text = document.getElementById("bulk").value;
+      if(!text.trim()) return toast("貼り付けてから確認してください");
+      pending = parseBulk(text);
+      if(!pending.length) return (pending = null, toast("読み取れる行がありません"));
+      render(); window.scrollTo(0, 0); return;
+    }
+    if(a === "row"){
+      const i = +el.dataset.i, r = pending[i];
+      if(!r || r.status === "error") return;
+      r.include = !r.include;
+      el.classList.toggle("sel", r.include);
+      document.getElementById("pcount").textContent = pending.filter(x => x.include).length;
+      return;
+    }
+    if(a === "allon" || a === "alloff" || a === "onlynew"){
+      pending.forEach(r => { if(r.status === "error") return;
+        r.include = a === "allon" ? true : a === "alloff" ? false : r.status === "new"; });
+      render(); return;
+    }
+    if(a === "cancelpre"){ pending = null; render(); return; }
+    if(a === "commit"){
+      const use = pending.filter(r => r.include && r.status !== "error");
+      if(!use.length) return toast("登録する行が選ばれていません");
+      use.forEach(r => addCard(r.q, r.a));
+      const n = use.length; pending = null; touch();
+      render();
+      const b = document.getElementById("bulk"); if(b) b.value = "";
+      toast(n + "問を登録しました（全" + deck.cards.length + "問）"); return;
+    }
+    if(a === "saveset"){
+      const g = i => document.getElementById(i).value;
+      const s = deck.settings;
+      s.recentWindow = Math.max(3, Math.min(50, +g("s_win") || 10));
+      s.masteryRate  = Math.max(.5, Math.min(1, (+g("s_rate") || 80) / 100));
+      s.minAttempts  = Math.max(1, Math.min(20, +g("s_min") || 3));
+      s.cooldown     = Math.max(0, Math.min(20, +g("s_cd") || 0));
+      s.resetBasis   = g("s_basis");
+      s.resetDays    = Math.max(0, Math.min(365, +g("s_days") || 0));
+      const nm = g("sname").trim(); if(nm) deck.subject = nm;
+      touch(); render(); toast("設定を保存しました"); return;
+    }
+  }));
+  const q = document.getElementById("q");
+  if(q) q.addEventListener("input", e => { filter = e.target.value;
+    const p = e.target.selectionStart; render();
+    const q2 = document.getElementById("q"); q2.focus(); q2.setSelectionRange(p, p); });
+}
+
+document.addEventListener("keydown", e => {
+  if(!deck || tab !== "study" || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if(e.code === "Space"){ e.preventDefault(); if(!shown){ shown = true; render(); } }
+  else if(e.key === "1" && shown) answer(false);
+  else if(e.key === "2" && shown) answer(true);
+});
+window.addEventListener("beforeunload", e => { if(dirty){ e.preventDefault(); e.returnValue = ""; } });
+
+render();
+
+/* ---------- オフライン対応（Service Worker） ---------- */
+(function(){
+  if(!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+  var banner = document.getElementById("update");
+  var btn = document.getElementById("doUpdate");
+  function offer(reg){
+    if(!reg.waiting) return;
+    banner.classList.add("show");
+    btn.onclick = function(){
+      if(dirty && !confirm("ファイルに未保存の変更があります。先に保存しますか？\n\n［キャンセル］でいったん戻れます。")) return;
+      reg.waiting.postMessage({type:"SKIP_WAITING"});
+      btn.disabled = true; btn.textContent = "更新中…";
+    };
+  }
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("./sw.js").then(function(reg){
+      offer(reg);
+      reg.addEventListener("updatefound", function(){
+        var nw = reg.installing;
+        if(!nw) return;
+        nw.addEventListener("statechange", function(){
+          if(nw.state === "installed" && navigator.serviceWorker.controller) offer(reg);
+        });
+      });
+    }).catch(function(){ /* 失敗してもアプリ自体は動く */ });
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if(reloaded) return; reloaded = true; location.reload();
+    });
+  });
+})();
+</script>
+</body>
+</html>

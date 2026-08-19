@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗記カード つかいかた</title>
+<style>
+:root{
+  --ink:#101C2E; --ink2:#182842; --line:rgba(255,255,255,.13);
+  --paper:#FBF9F3; --marker:#FFE24B; --ok:#4CD3A0; --ng:#FF7A6B;
+  --text:#E8EDF4; --sub:#9BAABF;
+  --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --mincho:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 50% at 50% -10%,#1D3050 0,transparent 60%),var(--ink);
+  color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.95;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:38px 18px 90px}
+h1{font-family:var(--mincho);font-size:31px;letter-spacing:.06em;margin:0 0 6px;line-height:1.5}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,226,75,.42) 62%)}
+.lead{color:var(--sub);font-size:15px;margin:0 0 34px}
+h2{font-size:19px;margin:44px 0 14px;padding-left:14px;border-left:4px solid var(--marker);line-height:1.6}
+h3{font-size:16px;margin:26px 0 8px;color:var(--marker)}
+p{margin:0 0 14px}
+.url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:var(--marker);
+  background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px;
+  word-break:break-all;text-align:center;letter-spacing:.04em}
+.step{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.step b.num{display:inline-block;background:var(--marker);color:var(--ink);font-size:13px;
+  border-radius:999px;padding:1px 11px;margin-right:8px;vertical-align:2px}
+.big{background:rgba(255,226,75,.1);border:1px solid rgba(255,226,75,.45);border-radius:14px;padding:18px}
+.big h2{margin-top:0;border-left-color:var(--marker)}
+.warn{background:rgba(255,122,107,.09);border:1px solid rgba(255,122,107,.4);border-radius:14px;padding:16px 18px;margin:14px 0}
+.btn{display:inline-block;background:var(--marker);color:var(--ink);font-weight:700;font-size:14px;
+  border-radius:8px;padding:2px 10px;margin:0 2px;white-space:nowrap}
+.tabname{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:1px 9px;font-size:14px;margin:0 2px;white-space:nowrap}
+.q{font-family:var(--mincho);font-size:16px;color:var(--text);margin:22px 0 4px}
+.a{color:var(--sub);font-size:15px;margin:0 0 4px}
+ul{padding-left:1.25em;margin:0 0 14px}
+li{margin-bottom:7px}
+.card{background:var(--paper);color:#16202E;border-radius:14px;padding:18px;font-size:15.5px;line-height:1.85}
+.card .lbl{font-size:11px;letter-spacing:.16em;color:#7A828E;display:block;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 14px}
+td,th{border-bottom:1px solid var(--line);padding:9px 4px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:13px}
+.foot{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1><em>暗記カード</em>の<br>つかいかた</h1>
+<p class="lead">問題を登録して、くり返し解くアプリです。<br>
+できなかった問題ほど多く出てきて、覚えた問題は自動的に出にくくなります。</p>
+
+<h2>1　アプリを開く</h2>
+
+<p>このアドレスを開きます。</p>
+<p class="url">＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
+
+<div class="big" style="margin-bottom:14px">
+<p style="margin-bottom:0"><b>最初の1回だけ、通信できる場所で開いてください。</b>
+一度開いておけば、そのあとは電波がなくても使えます。電車の中でも学校でも大丈夫です。</p>
+</div>
+
+<h3>ホーム画面に置いておく（おすすめ）</h3>
+<p>毎回アドレスを開くのは面倒なので、アイコンにしておきます。</p>
+
+<div class="step"><b class="num">iPhone</b>
+Safariで開いて、下の「共有」ボタン（四角に↑）→「ホーム画面に追加」。</div>
+
+<div class="step"><b class="num">Android</b>
+Chromeで開いて、右上の「…」→「ホーム画面に追加」または「アプリをインストール」。</div>
+
+<div class="step"><b class="num">PC</b>
+そのままブックマークに入れておけば十分です。</div>
+
+<p>最初に出る画面で <span class="btn">新しい教科をつくる</span> を押し、教科の名前（例：生物基礎）を入れます。</p>
+
+<h2>2　問題を入れる</h2>
+
+<h3>1問ずつ入れる</h3>
+<p><span class="tabname">登録</span> タブで、問題と答えを書いて <span class="btn">この問題を登録する</span> を押すだけです。</p>
+
+<h3>まとめて入れる</h3>
+<p>同じ <span class="tabname">登録</span> タブの下のほうに「まとめて登録」があります。1行に1問ずつ、<b>問題と答えのあいだをTabキーで区切って</b>書きます。表計算ソフトの2列をコピーして貼りつけてもかまいません。</p>
+<p>書いたら <span class="btn">内容を確認する</span> を押します。<b>この時点ではまだ登録されていません。</b>確認の画面が出て、1行ずつどう読み取られたかが表示されます。</p>
+
+<table>
+<tr><th>表示</th><th>意味</th></tr>
+<tr><td><b>新規</b></td><td>まだない問題。そのまま登録されます</td></tr>
+<tr><td>登録済み</td><td>まったく同じ問題がもうある。ふつうは登録しなくてよい</td></tr>
+<tr><td>この中で重複</td><td>いま貼りつけた中で2回出てきた問題</td></tr>
+<tr><td><b>答えが違う</b></td><td>同じ問題が、別の答えで登録ずみ。<b>どちらが正しいか確かめてください</b></td></tr>
+<tr><td>読み取れず</td><td>区切りが見つからない行。登録できません</td></tr>
+</table>
+
+<p>行をタップすると、登録する・しないを切りかえられます。決まったら <span class="btn">選んだ○問を登録する</span> を押します。</p>
+
+<h2>3　おぼえる</h2>
+
+<p><span class="tabname">学習</span> タブを開くと問題が出ます。</p>
+
+<div class="card">
+<span class="lbl">やること</span>
+① 頭の中で答える　→　② <span class="btn">答えを見る</span> を押す　→　③ 合っていたか自分で判定する
+</div>
+
+<div class="step" style="margin-top:12px"><b class="num">×</b>
+<b>できなかった</b>を押すと、その問題はまた早めに出てきます。</div>
+<div class="step"><b class="num">○</b>
+<b>できた</b>を押すと、少しずつ出にくくなります。</div>
+
+<div class="warn">
+<b>ここが一番大事です。判定は正直に押してください。</b><br>
+あやふやなのに「できた」を押すと、アプリはその問題を覚えたと判断して出さなくなります。
+サボりが得になるのではなく、<b>覚えていない問題が自分の目の前から消えるだけ</b>です。
+迷ったら「できなかった」を押してください。損はしません。
+</div>
+
+<p>パソコンなら、スペースキーで答えを表示、<b>1</b>キーでできなかった、<b>2</b>キーでできた、が押せます。</p>
+
+<p>問題の下にある小さな表示の意味です。</p>
+<ul>
+<li><b>まだ解いていない</b>：はじめて出た問題</li>
+<li><b>直近○回中○正解</b>：最近の成績。古い記録は自動で外れていきます</li>
+<li><b>習得済み</b>：よくできているので、出る回数を減らしている状態。消えたわけではありません</li>
+</ul>
+
+<p>しばらく解かなかった問題は、成績がリセットされてまた出てくるようになります。忘れたころにもう一度確認するためです。</p>
+
+<h2 style="border-left-color:var(--ng)">4　保存する（必ず読んでください）</h2>
+
+<div class="big">
+<p style="margin-bottom:10px">学習した記録は自動でこの端末に残ります。<b>ただし、ブラウザの履歴やデータを消すと、いっしょに消えます。</b></p>
+<p style="margin-bottom:0">そうならないように、<b>勉強が終わったら画面の右上のボタンを押して、ファイルに残してください。</b>週に1回でもかまいません。押したあとボタンは「保存済み」に変わります。</p>
+</div>
+
+<div class="step" style="margin-top:14px"><b class="num">PC</b>
+右上の <span class="btn">保存</span> を押します。最初の1回だけ保存先を聞かれるので、わかりやすい場所（デスクトップなど）に教科の名前で保存してください。2回目からは同じファイルに上書きされます。</div>
+
+<div class="step"><b class="num">スマホ</b>
+右上の <span class="btn">書き出し</span> を押すと、ファイルがダウンロードされます。押すたびに新しいファイルができるので、<b>いちばん新しいものが最新</b>だと覚えておいてください。</div>
+
+<h2>5　次に開くとき</h2>
+<p>アプリを開くと、最初の画面に「この端末に保存されている教科」が出ます。そこを押せば、前の続きから始められます。<b>ふだんはこれだけで大丈夫です。</b></p>
+<p>ファイルから開きたいときだけ <span class="btn">ファイルから開く</span> を使います。</p>
+
+<div class="warn">
+パソコンとスマホの両方で同じ教科を使うのはおすすめしません。<b>あとから開いたほうが、もう片方の記録を上書きしてしまいます。</b>
+どちらか1台に決めてください。
+</div>
+
+<h2>6　こんなときは</h2>
+
+<p class="q">Q. 同じ問題ばかり出てくる</p>
+<p class="a">問題の数が少ないときは、そうなります。増えれば散らばります。また「できなかった」が続いている問題は、わざと多く出しています。</p>
+
+<p class="q">Q. 押しまちがえた</p>
+<p class="a">気にしなくて大丈夫です。最近の何回かをまとめて見ているので、1回のミスはすぐ薄まります。</p>
+
+<p class="q">Q. もう完璧に覚えた問題を出したくない</p>
+<p class="a">その問題が出ているときに <span class="btn">もう出題しない</span> を押します。あとから <span class="tabname">一覧</span> タブでもとに戻せます。</p>
+
+<p class="q">Q. 問題をまちがえて登録した</p>
+<p class="a"><span class="tabname">一覧</span> タブで探して、<b>編集</b>か<b>削除</b>を押します。上の検索欄に言葉を入れると探しやすいです。</p>
+
+<p class="q">Q. 上に「新しいバージョンがあります」と出た</p>
+<p class="a">アプリが新しくなったという意味です。区切りのいいところで <span class="btn">更新する</span> を押してください。押さなくても、そのまま使い続けられます。学習の記録は消えません。</p>
+
+<p class="q">Q. 電波がないところで開けなかった</p>
+<p class="a">一度も開いたことのない端末では使えません。通信できる場所で一度開いてから持ち出してください。</p>
+
+<p class="q">Q. 記録が消えてしまった</p>
+<p class="a">保存しておいたファイルを <span class="btn">ファイルから開く</span> で読みこめば、その時点まで戻せます。だから4番の保存が大事です。</p>
+
+<p class="q">Q. 「答えが違う」と出た</p>
+<p class="a">同じ問題が別の答えで登録されています。どちらが正しいか教科書で確かめて、まちがっているほうを <span class="tabname">一覧</span> タブで直してください。両方登録すると、勉強中に混乱します。</p>
+
+<h2>7　これだけは</h2>
+<ul>
+<li>あやふやなときは「できなかった」を押す</li>
+<li>勉強が終わったら保存する</li>
+<li>使う端末は1台に決める</li>
+</ul>
+
+<p class="foot">設定を変えたいときは <span class="tabname">設定</span> タブから。よくわからないうちは、そのままで問題ありません。</p>
+
+</div>
+</body>
+</html>
