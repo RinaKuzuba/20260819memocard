@@ -1,0 +1,17 @@
+{
+  "name": "暗記カード 〜菌床高校生を添えて〜",
+  "short_name": "暗記カード",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101C2E",
+  "theme_color": "#101C2E",
+  "description": "できなかった問題ほど多く出る教科ごとの暗記カード。解くと高校生にキノコが生えます。オフラインで使えます。",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

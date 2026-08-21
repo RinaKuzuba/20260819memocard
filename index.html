@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>暗記カード</title>
+<title>暗記カード 〜菌床高校生を添えて〜</title>
 <meta name="theme-color" content="#101C2E">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
@@ -24,7 +24,8 @@
   --r:14px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;overflow-x:hidden}
+img,svg{max-width:100%}
 body{
   background:
     radial-gradient(120% 60% at 50% -10%, #1D3050 0%, transparent 60%),
@@ -65,8 +66,13 @@ nav button[aria-selected=true]{color:var(--ink);background:var(--marker);font-we
 
 /* start screen */
 .start{padding-top:48px;text-align:center}
+.logomush{margin:0 0 -6px;line-height:0}
+.logomush img{width:46px;height:auto;image-rendering:pixelated;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .logo{font-family:var(--mincho);font-size:40px;letter-spacing:.22em;margin:0 0 4px;text-indent:.22em}
 .logo em{font-style:normal;background:linear-gradient(transparent 62%, rgba(255,226,75,.42) 62%)}
+.sub-title{font-family:var(--mincho);font-size:13.5px;color:var(--marker);
+  letter-spacing:.1em;margin:2px 0 6px}
 .tag{color:var(--sub);font-size:12px;letter-spacing:.18em;margin-bottom:34px}
 .bigbtn{display:block;width:100%;padding:15px;border-radius:var(--r);margin-bottom:10px;
   border:1px solid var(--line);background:var(--ink2);text-align:left;font-size:14px}
@@ -147,6 +153,59 @@ label.f textarea{min-height:82px;resize:vertical;line-height:1.6}
 .mini.on{border-color:var(--marker);color:var(--marker)}
 .empty{text-align:center;color:var(--sub);font-size:13px;padding:44px 10px;line-height:1.9}
 
+/* 育成の表示（学習画面では1行だけ） */
+.fig{position:relative;image-rendering:pixelated;overflow:hidden}
+.fig img{display:block;image-rendering:pixelated}
+.fig svg{overflow:visible}
+.growline{display:flex;align-items:center;gap:9px;width:100%;margin-top:10px;padding:7px 11px;
+  background:#132339;border:1px solid var(--line);border-radius:10px;text-align:left}
+.growline .gl-n{font-size:13px;font-weight:700;color:var(--marker);font-variant-numeric:tabular-nums}
+.growline .gl-t{font-size:11px;color:var(--sub);white-space:nowrap}
+.growline .gl-bar{flex:1;min-width:30px;height:4px;background:var(--ink3);border-radius:2px;overflow:hidden}
+.growline .gl-bar i{display:block;height:100%;background:var(--marker);width:0;transition:width .4s}
+.growline.first{border-color:rgba(255,226,75,.45)}
+.growline .gl-t2{font-size:11px;color:var(--marker);line-height:1.6}
+.lead2{font-size:11.5px;color:var(--sub);line-height:1.85;margin:0 0 12px}
+.lead2 b{color:var(--text)}
+.growpanel .growrow{display:flex;align-items:center;gap:14px}
+.growpanel .growmeta{flex:1;min-width:0}
+.growpanel .big{font-size:30px;font-weight:700;color:var(--marker);line-height:1.1;font-variant-numeric:tabular-nums}
+.growpanel .big small{font-size:13px;margin-left:2px}
+.growpanel .sub2{font-size:11.5px;color:var(--sub);margin-top:2px}
+.growpanel .gbar{height:5px;background:var(--ink3);border-radius:3px;overflow:hidden;margin-top:8px}
+.growpanel .gbar i{display:block;height:100%;background:var(--marker);width:0;transition:width .4s}
+.pop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);z-index:70;
+  background:var(--ink2);border:1px solid var(--marker);border-radius:18px;padding:18px 20px 16px;
+  text-align:center;max-width:86vw;opacity:0;transition:.25s;pointer-events:none}
+.pop.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.pop h4{margin:0 0 4px;font-family:var(--mincho);font-size:17px;letter-spacing:.06em}
+.pop p{margin:0 0 12px;font-size:11.5px;color:var(--sub);line-height:1.7}
+.pop button{background:var(--marker);color:var(--ink);font-weight:700;font-size:13px;
+  padding:11px 20px;border-radius:10px}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.dexcell{background:#0E1B2C;border:1px solid var(--line);border-radius:12px;padding:10px 11px;text-align:left}
+.dexcell span{display:block;font-size:10px;color:var(--sub);margin-top:3px;line-height:1.5}
+.dexcell .nm{font-size:13px;color:var(--text);font-weight:600;margin-top:0}
+.dexcell .cls{font-size:10.5px;font-weight:700}
+.dexcell .num{font-size:11px;color:var(--text);font-variant-numeric:tabular-nums}
+.dexcell .nt{font-size:10px;color:var(--sub);line-height:1.6;margin-top:5px}
+.dexcell.locked{display:flex;align-items:center;justify-content:center;min-height:56px;opacity:.4}
+.dexcell .q{font-size:14px;color:var(--sub);margin:0;letter-spacing:.1em}
+.spritepick{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.spritepick button{border:2px solid var(--line);border-radius:10px;background:var(--ink);padding:5px;
+  width:56px;cursor:pointer}
+.spritepick button[aria-selected=true]{border-color:var(--marker);background:#243A57}
+.spritepick img{display:block;width:100%;height:auto;image-rendering:pixelated}
+
+/* 保存のおすすめ */
+.savebar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px;padding:12px 13px;
+  background:rgba(255,226,75,.1);border:1px solid rgba(255,226,75,.5);border-radius:12px;font-size:12.5px;line-height:1.7}
+.savebar .msg{flex:1;min-width:150px}
+.savebar b{color:var(--marker)}
+.savebar button{font-size:12px;font-weight:700;padding:9px 14px;border-radius:8px;white-space:nowrap}
+.savebar .yes{background:var(--marker);color:var(--ink)}
+.savebar .no{border:1px solid var(--line);color:var(--sub)}
+
 /* 区切りの説明 */
 .sephelp{font-size:12.5px;color:var(--sub);margin:0 0 10px;line-height:1.8}
 .sepbox{background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 13px;margin-bottom:10px}
@@ -195,17 +254,22 @@ label.f textarea{min-height:82px;resize:vertical;line-height:1.6}
 
 <div id="update"><span>新しいバージョンがあります</span><button id="doUpdate">更新する</button></div>
 <div id="app"></div>
+<script src="./sprites.js"></script>
+<script src="./parts.js"></script>
+<script src="./fungi.js"></script>
 <div id="toast"></div>
+<div class="pop" id="pop"><h4 id="popName"></h4><p id="popNote"></p><button data-a="closepop">図鑑に入れる</button></div>
 
 <script>
 "use strict";
 /* ============================================================
-   memocard — 教科ごとの暗記カード（単一HTML / オフライン動作）
+   暗記カード 〜菌床高校生を添えて〜（単一HTML / オフライン動作）
    データ形式 v1
    ============================================================ */
 const DAY = 86400000;
 const LS_INDEX = "memocard:v1:index";
 const LS_DECK  = id => "memocard:v1:deck:" + id;
+const LS_GARDEN = "memocard:v1:garden";   // 図鑑と育成中の個体（教科をまたいで共有する）
 
 const DEFAULT_SETTINGS = {
   recentWindow: 10,   // 直近何回で正答率を出すか
@@ -215,7 +279,8 @@ const DEFAULT_SETTINGS = {
   resetDays: 30,      // 正答率リセットまでの日数
   resetBasis: "lastAnswer", // lastAnswer | created
   poolSize: 8,        // 上位何件から抽選するか
-  cooldown: 3         // 直近この件数は再出題しない
+  cooldown: 3,        // 直近この件数は再出題しない
+  savePromptEvery: 20 // 何問ごとにファイル保存をすすめるか（0でしない）
 };
 
 /* ---------- 状態 ---------- */
@@ -230,6 +295,8 @@ let recent = [];        // 直近出題ID
 let sess = { n:0, ok:0 };
 let filter = "";
 let pending = null;     // 一括登録のプレビュー結果
+let exportTsv = null;   // テキスト書き出しの表示内容
+let pendingSrc = "text";  // text（貼り付け） / file（ファイルから追加）
 
 const FSA = (typeof window.showOpenFilePicker === "function");
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
@@ -293,10 +360,33 @@ function normKey(s){
   return String(s).normalize("NFKC").replace(/\s+/g,"")
     .replace(/[?？!！。．、，,.\-―ー]+$/,"").toLowerCase();
 }
+// 既存カード・取り込み済みと突き合わせて、1件の状態を決める
+function classify(q, a, existing, seen){
+  const k = normKey(q);
+  let status = "new", other = "";
+  if(existing.has(k)){
+    const e = existing.get(k);
+    if(normKey(e.a) === normKey(a)) status = "dup";
+    else { status = "conflict"; other = e.a; }
+  }else if(seen.has(k)){ status = "dupin"; }
+  seen.add(k);
+  return {q, a, status, other, include: status === "new"};
+}
+function existingMap(){
+  const m = new Map();
+  deck.cards.forEach(c => { const k = normKey(c.q); if(!m.has(k)) m.set(k, c); });
+  return m;
+}
+// 他の教科ファイルから「カードだけ」を取り出す（学習記録と設定には触れない）
+function rowsFromCards(cards){
+  const existing = existingMap(), seen = new Set();
+  return cards
+    .filter(c => c && typeof c.q === "string" && typeof c.a === "string" && c.q.trim() && c.a.trim())
+    .map(c => classify(c.q.trim(), c.a.trim(), existing, seen));
+}
 function parseBulk(text){
   const rows = [];
-  const existing = new Map();
-  deck.cards.forEach(c => { const k = normKey(c.q); if(!existing.has(k)) existing.set(k, c); });
+  const existing = existingMap();
   const seen = new Set();
   text.split(/\r?\n/).forEach(line => {
     if(!line.trim()) return;
@@ -307,21 +397,28 @@ function parseBulk(text){
     const q = i > 0 ? line.slice(0, i).trim() : "";
     const a = i > 0 ? line.slice(i + 1).trim() : "";
     if(!q || !a){ rows.push({raw: line, status: "error", include: false}); return; }
-    const k = normKey(q);
-    let status = "new", other = "";
-    if(existing.has(k)){
-      const e = existing.get(k);
-      if(normKey(e.a) === normKey(a)) status = "dup";
-      else { status = "conflict"; other = e.a; }
-    }else if(seen.has(k)){ status = "dupin"; }
-    seen.add(k);
-    rows.push({q, a, status, other, include: status === "new"});
+    rows.push(classify(q, a, existing, seen));
   });
   return rows;
 }
 
 /* ---------- 保存 ---------- */
 function readIndex(){ try{ return JSON.parse(localStorage.getItem(LS_INDEX)) || []; }catch(e){ return []; } }
+/* ---------- 図鑑（教科をまたいで1つ） ---------- */
+let garden = null;
+function loadGarden(){
+  try{ garden = JSON.parse(localStorage.getItem(LS_GARDEN)); }catch(e){ garden = null; }
+  if(!garden || typeof garden !== "object") garden = {};
+  if(!garden.harvest) garden.harvest = {};
+  if(!garden.creature) garden.creature = null;
+  if(typeof garden.growOn !== "boolean") garden.growOn = true;
+  if(!garden.growEvery) garden.growEvery = 5;
+  saveGarden();          // 初回起動時にも保存しておく
+  return garden;
+}
+function saveGarden(){
+  try{ localStorage.setItem(LS_GARDEN, JSON.stringify(garden)); }catch(e){}
+}
 function writeIndex(list){ localStorage.setItem(LS_INDEX, JSON.stringify(list)); }
 
 function touch(){
@@ -337,9 +434,30 @@ function touch(){
 }
 function serialize(){ return JSON.stringify(deck, null, 1); }
 
+// 配布用：問題と答えだけ。学習記録・設定・教科IDを含めない
+// （IDが無いので、受け取った側が誤って「開く」を押しても既存の記録を壊せない）
+function cardsOnly(){
+  return JSON.stringify({
+    format: "memocard-cards-v1",
+    subject: deck.subject,
+    exportedAt: new Date().toISOString(),
+    cards: deck.cards.map(c => ({q: c.q, a: c.a}))
+  }, null, 1);
+}
+function toTsv(){
+  return deck.cards.map(c => c.q.replace(/[\t\r\n]/g, " ") + "\t" + c.a.replace(/[\t\r\n]/g, " ")).join("\n");
+}
+function download(name, text, mime){
+  const url = URL.createObjectURL(new Blob([text], {type: mime || "text/plain;charset=utf-8"}));
+  const a = document.createElement("a"); a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
 async function saveFile(){
   if(!deck) return;
   const name = (deck.subject || "cards").replace(/[\\/:*?"<>|]/g,"_") + ".json";
+  const keep = deck.unsavedCount || 0;
+  deck.unsavedCount = 0;   // 保存したファイルの中身は「未保存0問」で残す
   try{
     if(FSA){
       if(!handle){
@@ -353,34 +471,62 @@ async function saveFile(){
       const a = document.createElement("a"); a.href = url; a.download = name; a.click();
       setTimeout(()=>URL.revokeObjectURL(url), 1500);
     }
-    dirty = false; render(); toast("ファイルに保存しました");
-  }catch(e){ if(e && e.name !== "AbortError") toast("保存できませんでした"); }
+    dirty = false;
+    try{ localStorage.setItem(LS_DECK(deck.id), JSON.stringify(deck)); }catch(e){}
+    render(); toast("ファイルに保存しました");
+  }catch(e){
+    deck.unsavedCount = keep;   // 保存できなかったので回数は戻す
+    if(e && e.name !== "AbortError") toast("保存できませんでした");
+  }
+}
+// keep=true のときだけ、以後の保存先としてそのファイルを覚える
+async function pickTextFile(keep){
+  if(FSA){
+    const [h] = await window.showOpenFilePicker({ types:[{description:"暗記カード", accept:{"application/json":[".json"]}}] });
+    if(keep) handle = h;
+    return await (await h.getFile()).text();
+  }
+  return await new Promise((res, rej) => {
+    const i = document.createElement("input"); i.type = "file"; i.accept = ".json,application/json";
+    i.onchange = () => { const f = i.files[0]; if(!f) return rej({name:"AbortError"});
+      const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsText(f); };
+    i.click();
+  });
 }
 async function openFile(){
   try{
-    let text;
-    if(FSA){
-      const [h] = await window.showOpenFilePicker({ types:[{description:"暗記カード", accept:{"application/json":[".json"]}}] });
-      handle = h; text = await (await h.getFile()).text();
-    }else{
-      text = await new Promise((res, rej) => {
-        const i = document.createElement("input"); i.type="file"; i.accept=".json,application/json";
-        i.onchange = () => { const f = i.files[0]; if(!f) return rej({name:"AbortError"});
-          const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsText(f); };
-        i.click();
-      });
-    }
-    loadDeck(JSON.parse(text));
+    const text = await pickTextFile(true);
+    loadDeck(JSON.parse(text), true);
   }catch(e){ if(e && e.name !== "AbortError") toast("このファイルは読み込めませんでした"); }
 }
-function loadDeck(obj){
+// カードだけを取り込む。保存先は覚えない（覚えるとこの端末の記録が元ファイルへ書き戻される）
+async function importCards(){
+  try{
+    const obj = JSON.parse(await pickTextFile(false));
+    if(!obj || !Array.isArray(obj.cards)) return toast("暗記カードのファイルではありません");
+    const rows = rowsFromCards(obj.cards);
+    if(!rows.length) return toast("このファイルに問題が入っていません");
+    pending = rows; pendingSrc = "file"; tab = "add";
+    render(); window.scrollTo(0, 0);
+  }catch(e){ if(e && e.name !== "AbortError") toast("このファイルは読み込めませんでした"); }
+}
+// この端末に、その教科の学習記録が残っているか
+function localHasProgress(id){
+  try{
+    const d = JSON.parse(localStorage.getItem(LS_DECK(id)));
+    return !!(d && Array.isArray(d.cards) && d.cards.some(c => c.history && c.history.length));
+  }catch(e){ return false; }
+}
+function loadDeck(obj, fromFile){
   if(!obj || !Array.isArray(obj.cards)) return toast("暗記カードのファイルではありません");
+  if(fromFile && obj.id && localHasProgress(obj.id) && !confirm("この教科には、この端末での学習記録があります。\n\nファイルを開くと、正答率や解答の記録はファイルの内容に置き換わります。\n\n問題だけを追加したいときは「キャンセル」を選び、教科を開いてから【登録】タブの『ファイルから問題を追加』を使ってください。\n\nそれでもファイルを開きますか？")) return;
   deck = {
     id: obj.id || uid(),
     subject: obj.subject || "無題の教科",
     createdAt: obj.createdAt || Date.now(),
     updatedAt: obj.updatedAt || Date.now(),
     settings: Object.assign({}, DEFAULT_SETTINGS, obj.settings || {}),
+    unsavedCount: obj.unsavedCount || 0,
     cards: obj.cards.map(c => ({
       id: c.id || uid(), q: c.q || "", a: c.a || "",
       createdAt: c.createdAt || Date.now(),
@@ -394,6 +540,133 @@ function loadDeck(obj){
   render();
 }
 
+/* ---------- キャラクター育成 ----------
+   ・育つ条件は「解いた数」だけ。正誤は生える系統（正統／菌類）だけを決める
+   ・偏りが付いたスロットは元に戻さない（戻せると○が「修復」になり、罰なしの前提が崩れる）
+   ・主張「大」は1体につき1つまで。2つめは同系統の中サイズへ落とす
+   ---------------------------------------- */
+const GROW_ORDER = ["head","shoulder","foot","head","shoulder","foot","head","shoulder","foot"];
+const SPRITE_KEYS = Object.keys(SPRITES);
+
+function newCreature(prevSprite){
+  const pool = SPRITE_KEYS.filter(k => k !== prevSprite);
+  return {
+    sprite: pool[Math.floor(Math.random() * pool.length)],
+    seed: Math.floor(Math.random() * 99999),
+    steps: 0, progress: 0,
+    slots: {head:null, shoulder:null, foot:null}
+  };
+}
+function ensureCreature(){
+  if(!garden.creature){ garden.creature = newCreature(null); saveGarden(); }
+  return garden.creature;
+}
+function hasBigOther(slots, except){
+  return Object.keys(slots).some(k => {
+    if(k === except || !slots[k] || slots[k].kind !== "fungal") return false;
+    return slotInfo(k, slots[k]).claim === "大";
+  });
+}
+/* 表示は「箱の幅」を指定し、中身はその幅に合わせて縮む。
+   はみ出す余白ぶんも箱の中に含めるので、横スクロールは起きない */
+function creatureSvg(c, boxW, maxH){
+  const A = ANCH[c.sprite];
+  let mush = "";
+  const used = [];
+  ["head","shoulder","foot"].forEach(k => {
+    if(!c.slots[k]) return;
+    used.push(k);
+    mush += drawSlot(A, k, c.slots[k], c.seed, hasBigOther(c.slots, k));
+  });
+  // まだ生えていない部位の余白は取らない（空白で縦に伸びるのを防ぐ）
+  const R = used.includes("head") ? HEAD_ROOM : 6;
+  const B = used.includes("foot") ? FOOT_ROOM : 6;
+  const X = used.length ? SIDE_ROOM : 4;
+  const vw = A.w + X * 2, vh = A.h + R + B;
+  // 幅と高さの両方に収まる倍率。キャラクターは縦長なので高さ側で決まることが多い
+  const k = Math.min(boxW / vw, (maxH || 9999) / vh);
+  return `<div class="fig" style="width:${(vw * k).toFixed(1)}px;height:${(vh * k).toFixed(1)}px">
+    <img src="${SPRITES[c.sprite]}" style="position:absolute;
+      left:${(X * k).toFixed(1)}px;top:${(R * k).toFixed(1)}px;
+      width:${(A.w * k).toFixed(1)}px;height:${(A.h * k).toFixed(1)}px" alt="">
+    <svg viewBox="${-X} ${-R} ${vw} ${vh}" style="position:absolute;left:0;top:0;width:100%;height:100%">${mush}</svg></div>`;
+}
+// 解答1回ぶん進める。1段階育ったら true、完成したら "done"
+function advanceCreature(){
+  if(!garden.growOn || !(garden.growEvery > 0)) return false;
+  const c = ensureCreature();
+  if(c.steps >= GROW_ORDER.length) return false;
+  c.progress++;
+  if(c.progress < garden.growEvery) return false;
+  c.progress = 0;
+  const key = GROW_ORDER[c.steps];
+  const cur = c.slots[key];
+  // どんな姿になるかは乱数だけで決める（正誤はゲームに関与しない）
+  const rnd = rngOf(c.seed + c.steps * 137)();
+  if(!cur){
+    c.slots[key] = rnd < 0.45
+      ? {kind:"orthodox", variant:0, stage:1}
+      : {kind:"fungal", variant:Math.floor(rngOf(c.seed + c.steps * 31)() * 4) % 4, stage:1};
+  }else{
+    cur.stage = Math.min(3, cur.stage + 1);
+  }
+  c.steps++;
+  if(c.steps >= GROW_ORDER.length) return "done";
+  return true;
+}
+/* 生えている絵から収穫本数を数える */
+function harvestCount(c){
+  return ["head","shoulder","foot"].reduce((a, k) => a + slotCount(k, c.slots[k]), 0);
+}
+/* 種を1つ引く。本数が多いほど、まれな種が混ざりやすい */
+function drawSpecies(count){
+  const base = {1:6, 2:3, 3:1};
+  const bonus = 1 + count / 14;                 // 本数が多いほど rare3 が出やすい
+  const w = FUNGI.map(f => base[f.rare] * (f.rare === 3 ? bonus : f.rare === 2 ? (1 + count / 40) : 1));
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for(let i = 0; i < FUNGI.length; i++){ r -= w[i]; if(r <= 0) return FUNGI[i]; }
+  return FUNGI[0];
+}
+/* 図鑑の書き出し。種のIDと本数だけを持つ小さなファイル */
+function gardenExport(){
+  return JSON.stringify({
+    format: "memocard-garden-v1",
+    exportedAt: new Date().toISOString(),
+    harvest: garden.harvest
+  }, null, 1);
+}
+/* 読み込みは合算。上書きにすると、別の端末の記録を読んだときに片方が消える */
+function gardenMergePreview(obj){
+  if(!obj || obj.format !== "memocard-garden-v1" || typeof obj.harvest !== "object") return null;
+  let newSpecies = 0, addCount = 0, known = 0;
+  const ids = new Set(FUNGI.map(f => f.id));
+  Object.keys(obj.harvest).forEach(id => {
+    const v = obj.harvest[id];
+    if(!ids.has(id) || typeof v !== "number" || v <= 0) return;
+    known++;
+    if(!garden.harvest[id]) newSpecies++;
+    addCount += v;
+  });
+  return {newSpecies, addCount, known, data: obj.harvest};
+}
+function gardenMerge(pv){
+  Object.keys(pv.data).forEach(id => {
+    const v = pv.data[id];
+    if(typeof v !== "number" || v <= 0) return;
+    if(!FUNGI.some(f => f.id === id)) return;
+    garden.harvest[id] = (garden.harvest[id] || 0) + v;
+  });
+  saveGarden();
+}
+
+function doHarvest(c){
+  const count = harvestCount(c);
+  const sp = drawSpecies(count);
+  garden.harvest[sp.id] = (garden.harvest[sp.id] || 0) + count;
+  garden.lastHarvest = {id:sp.id, count:count, at:Date.now(), subject:deck.subject};
+  return {sp, count};
+}
+
 /* ---------- 操作 ---------- */
 function next(){ cur = pickCard(); shown = false; mark = null; render(); }
 function answer(ok){
@@ -401,9 +674,21 @@ function answer(ok){
   cur.history.push({t:Date.now(), ok:ok});
   if(cur.history.length > 60) cur.history = cur.history.slice(-60);
   sess.n++; if(ok) sess.ok++;
+  deck.unsavedCount = (deck.unsavedCount || 0) + 1;
   recent.unshift(cur.id); recent = recent.slice(0, deck.settings.cooldown);
   mark = ok ? "ok" : "ng";
+  const grew = advanceCreature();
   touch(); render();
+  if(grew === "done"){
+    const c = garden.creature;
+    const got = doHarvest(c);
+    garden.creature = newCreature(c.sprite);   // 振り出しに戻る
+    saveGarden();
+    showHarvest(got.sp, got.count);
+  }else if(grew){
+    saveGarden();
+    toast("キノコが育った");
+  }
   setTimeout(next, 420);
 }
 function addCard(q, a){
@@ -423,7 +708,9 @@ function render(){
 function startScreen(){
   const list = readIndex();
   return `<div class="wrap start">
+    ${garden.growOn ? `<div class="logomush"><img src="${PARTS.logo_mush.src}" alt=""></div>` : ""}
     <h1 class="logo"><em>暗記</em>カード</h1>
+    ${garden.growOn ? `<p class="sub-title">〜 菌床高校生を添えて 〜</p>` : ""}
     <p class="tag">TEACH IT TO YOURSELF</p>
     <button class="bigbtn primary" data-a="new"><b>新しい教科をつくる</b><span>教科名を決めて、問題を登録します</span></button>
     <button class="bigbtn" data-a="open"><b>ファイルから開く</b><span>${FSA ? "保存したファイルを直接読み書きします" : "書き出した .json を読み込みます"}</span></button>
@@ -439,7 +726,9 @@ function startScreen(){
 }
 
 function shell(){
-  const tabs = [["study","学習"],["add","登録"],["list","一覧"],["set","設定"]];
+  const tabs = [["study","学習"],["add","登録"],["list","一覧"]]
+    .concat(garden.growOn ? [["dex","図鑑"]] : [])   // 育成オフのときは図鑑ごと隠す
+    .concat([["set","設定"]]);
   return `<header>
     <div class="hbar">
       <div class="subject">${esc(deck.subject)}<small>${deck.cards.length}問 ・ 出題対象 ${deck.cards.filter(c=>!c.retired).length}問</small></div>
@@ -448,7 +737,8 @@ function shell(){
     </div>
     <nav>${tabs.map(([k,l])=>`<button data-a="tab" data-k="${k}" aria-selected="${tab===k}">${l}</button>`).join("")}</nav>
   </header>
-  <div class="wrap">${ tab==="study"?viewStudy() : tab==="add"?viewAdd() : tab==="list"?viewList() : viewSet() }</div>`;
+  <div class="wrap">${ tab==="study"?viewStudy() : tab==="add"?viewAdd() : tab==="list"?viewList()
+      : (tab==="dex" && garden.growOn)?viewDex() : viewSet() }</div>`;
 }
 
 function viewStudy(){
@@ -465,7 +755,14 @@ function viewStudy(){
   }
   chips.push(`<span class="chip">最終 ${s.daysSinceLast < 1 ? "今日" : Math.floor(s.daysSinceLast)+"日前"}</span>`);
   const mk = mark === "ok" ? "#B6F0D8" : mark === "ng" ? "#FFC9C2" : null;
-  return `
+  const every = st.savePromptEvery || 0;
+  const nag = (dirty && every > 0 && (deck.unsavedCount || 0) >= every)
+    ? `<div class="savebar">
+         <span class="msg">解いた記録が、まだファイルに残っていません（<b>${deck.unsavedCount}問</b>）。<br>${FSA ? "いまのうちに保存しておくと安心です。" : "書き出しておくと、もしものときに戻せます。"}</span>
+         <button class="no" data-a="latersave">あとで</button>
+         <button class="yes" data-a="save">${FSA ? "保存する" : "書き出す"}</button>
+       </div>` : "";
+  return `${nag}${growStrip()}
   <div class="session"><span>この回 ${sess.n}問</span><div class="bar"><i style="width:${sess.n?Math.round(sess.ok/sess.n*100):0}%"></i></div><span>正解 ${sess.ok}</span></div>
   <div class="card">
     <div class="rings"><i></i><i></i><i></i></div>
@@ -487,6 +784,77 @@ function viewStudy(){
   <p class="hint">キーボード： Space＝答えを見る ／ 1＝できなかった ／ 2＝できた</p>`;
 }
 
+/* 学習画面では場所を取らない。1行だけ。詳しくは図鑑タブで見る */
+function growStrip(){
+  if(!garden.growOn || !(garden.growEvery > 0)) return "";
+  const c = ensureCreature();
+  const total = GROW_ORDER.length;
+  const left = garden.growEvery - c.progress;
+  const grown = harvestCount(c);
+  const first = !Object.keys(garden.harvest).length && c.steps === 0;
+  if(first) return `<button class="growline first" data-a="tab" data-k="dex">
+    <span class="gl-t2">問題を解くと、この下の人にキノコが生えます。押すと様子が見られます</span></button>`;
+  return `<button class="growline" data-a="tab" data-k="dex">
+    <span class="gl-n">キノコ ${grown}本</span>
+    <span class="gl-t">${c.steps >= total ? "収穫できます" : `あと${left}問で増える`}</span>
+    <span class="gl-bar"><i style="width:${Math.round(c.steps / total * 100)}%"></i></span>
+  </button>`;
+}
+function viewDex(){
+  const c = garden.growOn ? ensureCreature() : garden.creature;   // 初回に開いたときも表示できるようにする
+  const got = Object.keys(garden.harvest).length;
+  const total = Object.values(garden.harvest).reduce((a, b) => a + b, 0);
+  let h = "";
+  if(c && garden.growOn){
+    const grown = harvestCount(c);
+    const rest = GROW_ORDER.length - c.steps;
+    h += `<div class="panel growpanel"><h3>キノコを育てているところ</h3>
+      <p class="lead2">問題を解くと、この人にキノコが生えます。<b>生えきると収穫</b>され、
+        何のキノコだったかが分かります。そのあと、また最初から生えはじめます。</p>
+      <div class="growrow">${creatureSvg(c, 110, 132)}
+        <div class="growmeta">
+          <div class="big">${grown}<small>本</small></div>
+          <div class="sub2">${c.steps >= GROW_ORDER.length
+            ? "生えきりました。次の問題で収穫します"
+            : `あと${rest}回生えると収穫（${garden.growEvery * rest}問ぶん）`}</div>
+          <div class="gbar"><i style="width:${Math.round(c.steps / GROW_ORDER.length * 100)}%"></i></div>
+        </div></div>
+      ${c.steps === 0
+        ? `<p class="hint" style="margin:10px 0 6px">キノコを生やす人を選べます</p>
+           <div class="spritepick">${Object.keys(SPRITES).map(k =>
+              `<button data-a="pickspr" data-k="${k}" aria-selected="${c.sprite === k}">
+                <img src="${SPRITES[k]}" alt=""></button>`).join("")}</div>`
+        : `<p class="hint" style="margin-top:10px">キノコが生えている間は、人を変えられません。<br>
+           収穫したあと、また選べるようになります。</p>`}
+      </div>`;
+  }
+  h += `<div class="panel"><h3>これまでに採れたキノコ　${got}／${FUNGI.length}種類（合計${total}本）</h3>
+    <div class="dex">` +
+    FUNGI.map(f => {
+      const num = garden.harvest[f.id] || 0;
+      const L = CLS_LABEL[f.cls];
+      if(!num) return `<div class="dexcell locked"><span class="q">？？？</span></div>`;
+      return `<div class="dexcell"><span class="nm">${esc(f.name)}</span>
+        <span class="cls" style="color:${L.color}">${L.text}</span>
+        <span class="num">これまでに ${num}本</span>
+        <span class="nt">${esc(f.note)}</span></div>`;
+    }).join("") + `</div>
+    <p class="hint" style="margin-top:12px">図鑑と育てているキノコは<b>すべての教科で共通</b>です。この端末に保存され、教科ファイルには入りません。<br>${FUNGI_WARNING}</p></div>`;
+  return h;
+}
+function showHarvest(sp, count){
+  const L = CLS_LABEL[sp.cls];
+  document.getElementById("popName").textContent = "キノコを収穫しました";
+  document.getElementById("popNote").innerHTML =
+    `<b style="color:var(--text);font-size:16px">${esc(sp.name)}</b>
+     <span style="color:${L.color};font-weight:700">［${L.text}］</span><br>
+     <b style="color:var(--marker);font-size:20px">${count}本</b> 採れました<br>
+     <span style="font-size:11px">${esc(sp.note)}</span><br>
+     <span style="font-size:10.5px;opacity:.75">${FUNGI_WARNING}</span>`;
+  document.getElementById("pop").classList.add("on");
+  bind();
+}
+
 function viewAdd(){
   if(pending) return viewPreview();
   return `<div class="panel"><h3>1問ずつ登録</h3>
@@ -503,7 +871,11 @@ function viewAdd(){
     下の入力欄では、<b>Tabキーを押すと区切りが入ります</b>（欄の外に移動したいときは Shift＋Tab）。</p>
     <label class="f"><textarea id="bulk" style="min-height:130px" placeholder="ここに貼り付けるか、直接入力します"></textarea></label>
     <button class="go" data-a="preview">内容を確認する</button>
-    <p class="hint">ExcelやGoogleスプレッドシートの2列をコピーして、そのまま貼り付けられます。登録の前に、解釈結果と重複を確認できます。</p></div>`;
+    <p class="hint">ExcelやGoogleスプレッドシートの2列をコピーして、そのまま貼り付けられます。登録の前に、解釈結果と重複を確認できます。</p></div>
+  <div class="panel"><h3>ファイルから問題を追加</h3>
+    <button class="ghost" style="margin-top:0" data-a="importcards">教科ファイルを選んで、問題だけ追加する</button>
+    <p class="hint">別の端末で作った教科ファイル（.json）から、<b>問題と答えだけ</b>を取り込みます。<br>
+    いまの正答率・解答の記録・設定はそのまま残ります。重複する問題は、登録の前に確認できます。</p></div>`;
 }
 
 function viewPreview(){
@@ -525,14 +897,14 @@ function viewPreview(){
     </div></div>`;
   }).join("");
   const sel = pending.filter(r => r.include).length;
-  return `<div class="panel"><h3>登録内容の確認</h3>
+  return `<div class="panel"><h3>${pendingSrc === "file" ? "ファイルから追加する内容の確認" : "登録内容の確認"}</h3>
     <p class="psum">読み取れた行 <b>${pending.length - c.error}</b> ／ 読み取れず <b>${c.error}</b><br>
       新規 <b>${c.new}</b> ・ 登録済み <b>${c.dup}</b> ・ この中で重複 <b>${c.dupin}</b> ・ 答えが違う <b>${c.conflict}</b></p>
     <div class="pbar"><button data-a="allon">すべて選ぶ</button><button data-a="alloff">すべて外す</button><button data-a="onlynew">新規だけ</button></div>
     ${rows}
     <div class="sticky">
       <button class="go" id="commit" data-a="commit">選んだ <span id="pcount">${sel}</span> 問を登録する</button>
-      <button class="ghost" data-a="cancelpre">やめて入力に戻る</button>
+      <button class="ghost" data-a="cancelpre">やめる</button>
     </div>
     <p class="hint">「答えが違う」は、同じ問題が別の答えで既に登録されている行です。そのまま登録すると学習中に食い違うカードが2枚出ます。<br>
     行をタップすると、登録する・しないを切り替えられます。</p></div>`;
@@ -575,7 +947,25 @@ function viewSet(){
       <label class="f">習得判定に必要な回数<input id="s_min" type="number" min="1" max="20" value="${s.minAttempts}"></label>
       <label class="f">連続再出題を防ぐ件数<input id="s_cd" type="number" min="0" max="20" value="${s.cooldown}"></label>
     </div>
-    <p class="hint">習得済みの問題は消えるのではなく、出題される確率が約${Math.round(s.masteryFactor*100)}%まで下がります。放置期間が延びると再び上がります。</p></div>
+    <div class="row">
+      <label class="f">保存をすすめる間隔（問）<input id="s_nag" type="number" min="0" max="200" value="${s.savePromptEvery}"></label>
+      <label class="f" style="visibility:hidden"><input type="number"></label>
+    </div>
+    <p class="hint">保存をすすめる間隔を 0 にすると、おすすめは表示されません。<br>
+    習得済みの問題は消えるのではなく、出題される確率が約${Math.round(s.masteryFactor*100)}%まで下がります。放置期間が延びると再び上がります。</p></div>
+  <div class="panel"><h3>キノコ育成</h3>
+    <p class="lead2">問題を解くと、画面の人にキノコが生えます。生えきると収穫され、
+      実在するキノコの名前が分かります。暗記だけしたい場合は「使わない」にしてください。</p>
+    <label class="f">キノコ育成<select id="s_grow">
+      <option value="1" ${garden.growOn ? "selected" : ""}>使う</option>
+      <option value="0" ${garden.growOn ? "" : "selected"}>使わない</option>
+    </select></label>
+    <label class="f">何問ごとにキノコが増えるか<select id="s_gevery">
+      ${[3,5,10].map(v => `<option value="${v}" ${garden.growEvery === v ? "selected" : ""}>${v}問（${v === 3 ? "はやい" : v === 5 ? "ふつう" : "じっくり"}）／収穫まで${v * 9}問</option>`).join("")}
+    </select></label>
+    <p class="hint">キノコを生やす人は<b>図鑑タブ</b>で選べます（生えている途中は変えられません）。<br>
+    速さは<b>収穫までのあいだ固定</b>されるので、変更は次の収穫のあとから反映されます。</p>
+    <button class="go" style="margin-top:10px" data-a="saveset">設定を保存する</button></div>
   <div class="panel"><h3>正答率のリセット</h3>
     <label class="f">基準<select id="s_basis">
       <option value="lastAnswer" ${s.resetBasis==="lastAnswer"?"selected":""}>最終解答日から（推奨）</option>
@@ -585,6 +975,23 @@ function viewSet(){
     <p class="hint">最終解答日基準：この日数だけ触らなかった問題は正答率が白紙に戻り、未出題と同じ最優先になります。<br>
     登録日基準：登録日からこの日数ごとに、学習中でも正答率が切り替わります。0で無効。</p>
     <button class="go" data-a="saveset">設定を保存する</button></div>
+  <div class="panel"><h3>問題をほかの端末にわたす</h3>
+    <button class="go" data-a="expcards">問題だけのファイルを書き出す</button>
+    <button class="ghost" data-a="exptsv">テキストで書き出す（コピー用）</button>
+    ${exportTsv === null ? "" : `
+      <label class="f" style="margin-top:12px">下の内容をコピーして、相手に送ってください（${deck.cards.length}問）
+        <textarea id="tsvout" readonly style="min-height:150px;font-size:13px">${esc(exportTsv)}</textarea></label>
+      <div class="row"><button class="ghost" style="margin-top:0" data-a="copytsv">コピーする</button>
+      <button class="ghost" style="margin-top:0" data-a="closetsv">閉じる</button></div>`}
+    <p class="hint">どちらも<b>問題と答えだけ</b>で、正答率や解答の記録は入りません。<br>
+    受け取った側は【登録】タブの「ファイルから問題を追加」か「まとめて登録」で取り込みます。<br>
+    ファイルの送受信が面倒なときは、テキストのほうがLINEやメールに直接貼れて簡単です。</p></div>
+  ${garden.growOn ? `<div class="panel"><h3>キノコ図鑑の保存</h3>
+    <p class="lead2">図鑑はこの端末のブラウザの中だけにあります。<b>教科ファイルには入りません。</b>
+      ブラウザのデータを消したときや、別の端末・別のアドレスに移るときは、ここから移してください。</p>
+    <button class="go" data-a="expgarden">図鑑を書き出す</button>
+    <button class="ghost" data-a="impgarden">図鑑を読み込む</button>
+    <p class="hint">読み込むと、いまの図鑑に<b>足し算</b>されます。消えることはありません。</p></div>` : ""}
   <div class="panel"><h3>ファイル</h3>
     <button class="go" data-a="save">${FSA?"ファイルに保存する":"ファイルに書き出す"}</button>
     <button class="ghost" data-a="saveas">別のファイルとして保存する</button>
@@ -616,10 +1023,12 @@ function bind(){
     }
     if(a === "save") return saveFile();
     if(a === "saveas"){ handle = null; return saveFile(); }
-    if(a === "tab"){ if(el.dataset.k !== "add") pending = null; tab = el.dataset.k; render(); return; }
+    if(a === "tab"){ if(el.dataset.k !== "add") pending = null;
+      if(el.dataset.k !== "set") exportTsv = null; tab = el.dataset.k; render(); return; }
     if(a === "reveal"){ shown = true; render(); return; }
     if(a === "ok") return answer(true);
     if(a === "ng") return answer(false);
+    if(a === "latersave"){ deck.unsavedCount = 0; touch(); render(); return; }
     if(a === "skip"){ recent.unshift(cur.id); recent = recent.slice(0, deck.settings.cooldown); next(); return; }
     if(a === "retire"){ cur.retired = true; touch(); next(); toast("この問題は出題されなくなりました"); return; }
     if(a === "toggle"){ const c = deck.cards.find(x=>x.id===id); c.retired = !c.retired; touch(); render(); return; }
@@ -640,10 +1049,55 @@ function bind(){
       document.getElementById("nq").value = ""; document.getElementById("na").value = "";
       document.getElementById("nq").focus(); toast("登録しました（全" + deck.cards.length + "問）"); render(); return;
     }
+    if(a === "importcards") return importCards();
+    if(a === "closepop"){ document.getElementById("pop").classList.remove("on"); render(); return; }
+    if(a === "pickspr"){
+      const c = ensureCreature();
+      if(c.steps > 0) return toast("育てている途中は変えられません");
+      c.sprite = el.dataset.k; saveGarden(); render(); return;
+    }
+    if(a === "expgarden"){
+      const got = Object.keys(garden.harvest).length;
+      if(!got) return toast("まだ1本も採れていません");
+      download("キノコ図鑑.json", gardenExport(), "application/json");
+      toast(got + "種類ぶんを書き出しました"); return;
+    }
+    if(a === "impgarden"){
+      (async () => {
+        try{
+          const obj = JSON.parse(await pickTextFile(false));
+          const pv = gardenMergePreview(obj);
+          if(!pv) return toast("図鑑のファイルではありません");
+          if(!pv.known) return toast("読み取れる記録がありません");
+          if(!confirm(`このファイルには ${pv.known}種類・のべ${pv.addCount}本 の記録があります。\n\n`
+            + `いまの図鑑に足しますか？\n（新しく増える種類：${pv.newSpecies}）`)) return;
+          gardenMerge(pv);
+          render();
+          toast("図鑑を読み込みました");
+        }catch(e){ if(e && e.name !== "AbortError") toast("このファイルは読み込めませんでした"); }
+      })();
+      return;
+    }
+    if(a === "expcards"){
+      const nm = (deck.subject || "cards").replace(/[\\/:*?"<>|]/g, "_") + "_問題のみ.json";
+      download(nm, cardsOnly(), "application/json");
+      toast(deck.cards.length + "問を書き出しました"); return;
+    }
+    if(a === "exptsv"){ exportTsv = toTsv(); render(); return; }
+    if(a === "closetsv"){ exportTsv = null; render(); return; }
+    if(a === "copytsv"){
+      const ta = document.getElementById("tsvout");
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      const done = () => toast("コピーしました");
+      if(navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(ta.value).then(done, () => toast("コピーできませんでした。長押しで選んでください"));
+      else { try{ document.execCommand("copy"); done(); }catch(e){ toast("長押しで選んでコピーしてください"); } }
+      return;
+    }
     if(a === "preview"){
       const text = document.getElementById("bulk").value;
       if(!text.trim()) return toast("貼り付けてから確認してください");
-      pending = parseBulk(text);
+      pending = parseBulk(text); pendingSrc = "text";
       if(!pending.length) return (pending = null, toast("読み取れる行がありません"));
       render(); window.scrollTo(0, 0); return;
     }
@@ -677,6 +1131,16 @@ function bind(){
       s.masteryRate  = Math.max(.5, Math.min(1, (+g("s_rate") || 80) / 100));
       s.minAttempts  = Math.max(1, Math.min(20, +g("s_min") || 3));
       s.cooldown     = Math.max(0, Math.min(20, +g("s_cd") || 0));
+      s.savePromptEvery = Math.max(0, Math.min(200, parseInt(g("s_nag"), 10) || 0));
+      garden.growOn = g("s_grow") === "1";
+      if(!garden.growOn && tab === "dex") tab = "study";
+      const ge = parseInt(g("s_gevery"), 10);
+      if([3,5,10].includes(ge)){
+        // 育成中の個体には反映しない（1体ごとに固定するため）
+        if(!garden.creature || garden.creature.steps === 0) garden.growEvery = ge;
+        else if(ge !== garden.growEvery) toast("速さは次の1体から変わります");
+      }
+      saveGarden();
       s.resetBasis   = g("s_basis");
       s.resetDays    = Math.max(0, Math.min(365, +g("s_days") || 0));
       const nm = g("sname").trim(); if(nm) deck.subject = nm;
@@ -706,6 +1170,7 @@ document.addEventListener("keydown", e => {
 });
 window.addEventListener("beforeunload", e => { if(dirty){ e.preventDefault(); e.returnValue = ""; } });
 
+loadGarden();
 render();
 
 /* ---------- オフライン対応（Service Worker） ---------- */

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>暗記カード つかいかた</title>
+<title>暗記カード 〜菌床高校生を添えて〜 つかいかた</title>
 <style>
 :root{
   --ink:#101C2E; --ink2:#182842; --line:rgba(255,255,255,.13);
@@ -30,6 +30,8 @@ p{margin:0 0 14px}
 .sep{font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--marker);
   color:var(--ink);font-weight:700;border-radius:5px;padding:1px 9px;font-size:15px;
   display:inline-block;min-width:28px;text-align:center}
+.copyurl{background:var(--ink2);border:1px solid var(--line);color:var(--sub);
+  font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer}
 .url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:var(--marker);
   background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px;
   word-break:break-all;text-align:center;letter-spacing:.04em}
@@ -58,13 +60,36 @@ th{color:var(--sub);font-weight:600;font-size:13px}
 <div class="wrap">
 
 <h1><em>暗記カード</em>の<br>つかいかた</h1>
+<p style="font-family:var(--mincho);font-size:14px;color:var(--marker);letter-spacing:.08em;margin:-2px 0 8px">〜 菌床高校生を添えて 〜</p>
 <p class="lead">問題を登録して、くり返し解くアプリです。<br>
 できなかった問題ほど多く出てきて、覚えた問題は自動的に出にくくなります。</p>
 
 <h2>1　アプリを開く</h2>
 
 <p>このアドレスを開きます。</p>
-<p class="url">https://rinakuzuba.github.io/20260819memocard/</p>
+<p class="url" id="appurl">（公開したアドレス）</p>
+<p style="text-align:center;margin-top:-6px"><button class="copyurl" id="copyurl">アドレスをコピー</button></p>
+
+<script>
+(function(){
+  // このページが置かれている場所から、アプリのアドレスを自動で表示する
+  var el = document.getElementById("appurl"), btn = document.getElementById("copyurl");
+  if(location.protocol === "file:"){
+    btn.style.display = "none";
+    el.textContent = "（インターネットで開くと、ここにアドレスが出ます）";
+    el.style.fontSize = "13px";
+    return;
+  }
+  var url = location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/, "");
+  el.textContent = url;
+  btn.onclick = function(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ btn.textContent = "コピーしました"; },
+        function(){ btn.textContent = "長押しで選んでください"; });
+    }else{ btn.textContent = "長押しで選んでください"; }
+  };
+})();
+</script>
 
 <div class="big" style="margin-bottom:14px">
 <p style="margin-bottom:0"><b>最初の1回だけ、通信できる場所で開いてください。</b>
@@ -163,17 +188,45 @@ Chromeで開いて、右上の「…」→「ホーム画面に追加」また�
 <p>ファイルから開きたいときだけ <span class="btn">ファイルから開く</span> を使います。</p>
 
 <div class="warn">
-パソコンとスマホの両方で同じ教科を使うのはおすすめしません。<b>あとから開いたほうが、もう片方の記録を上書きしてしまいます。</b>
-どちらか1台に決めてください。
+<b>問題を解くのはスマホだけにしてください。</b><br>
+パソコンでも解いてしまうと、記録がばらばらになります。パソコンは問題を作るところ、スマホは解くところ、と役割を分けます。
 </div>
 
-<h2>6　こんなときは</h2>
+<h2>6　新しい問題を受け取ったとき</h2>
+
+<p>パソコンで作った問題のファイル（<b>.json</b> という名前で終わるもの）が届いたら、次のようにします。</p>
+
+<div class="step"><b class="num">1</b>
+届いたファイルを、スマホに保存します（メールやLINEなら「保存」や「ファイルに保存」を選びます）。</div>
+
+<div class="step"><b class="num">2</b>
+アプリを開き、いつもどおり自分の教科を開きます。</div>
+
+<div class="step"><b class="num">3</b>
+<span class="tabname">登録</span> タブのいちばん下、<span class="btn">教科ファイルを選んで、問題だけ追加する</span> を押して、保存したファイルを選びます。</div>
+
+<div class="step"><b class="num">4</b>
+確認の画面が出ます。<b>新しい問題だけが選ばれている</b>ので、そのまま <span class="btn">選んだ○問を登録する</span> を押します。</div>
+
+<div class="big" style="margin-top:14px">
+<p style="margin-bottom:0"><b>いままでの正答率や記録は消えません。</b>問題だけが増えます。同じ問題が二重に入ることもありません。</p>
+</div>
+
+<div class="warn">
+最初の画面にある <span class="btn">ファイルから開く</span> は、これとは別のものです。<b>そちらを使うと、いままでの記録が消えてしまいます。</b>
+問題を追加したいときは、必ず <span class="tabname">登録</span> タブのほうを使ってください。
+</div>
+
+<h2>7　こんなときは</h2>
 
 <p class="q">Q. 同じ問題ばかり出てくる</p>
 <p class="a">問題の数が少ないときは、そうなります。増えれば散らばります。また「できなかった」が続いている問題は、わざと多く出しています。</p>
 
 <p class="q">Q. まとめて登録で「読み取れず」ばかり出る</p>
 <p class="a">区切りが入っていません。入力欄の中で <b>Tabキー</b> を押すか、<b class="sep">,</b>（半角カンマ）を入れてください。</p>
+
+<p class="q">Q. 「まだファイルに残っていません」と出た</p>
+<p class="a">20問ごとに出るお知らせです。区切りのいいところで <span class="btn">保存</span>（スマホは書き出す）を押してください。いま押したくなければ <span class="btn">あとで</span> で消せます。</p>
 
 <p class="q">Q. 押しまちがえた</p>
 <p class="a">気にしなくて大丈夫です。最近の何回かをまとめて見ているので、1回のミスはすぐ薄まります。</p>
@@ -196,11 +249,11 @@ Chromeで開いて、右上の「…」→「ホーム画面に追加」また�
 <p class="q">Q. 「答えが違う」と出た</p>
 <p class="a">同じ問題が別の答えで登録されています。どちらが正しいか教科書で確かめて、まちがっているほうを <span class="tabname">一覧</span> タブで直してください。両方登録すると、勉強中に混乱します。</p>
 
-<h2>7　これだけは</h2>
+<h2>8　これだけは</h2>
 <ul>
 <li>あやふやなときは「できなかった」を押す</li>
 <li>勉強が終わったら保存する</li>
-<li>使う端末は1台に決める</li>
+<li>問題を解くのはスマホだけ。新しい問題は<b>登録タブから追加</b>する</li>
 </ul>
 
 <p class="foot">設定を変えたいときは <span class="tabname">設定</span> タブから。よくわからないうちは、そのままで問題ありません。</p>

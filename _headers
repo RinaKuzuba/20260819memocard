@@ -1,0 +1,23 @@
+# Service Worker と HTML は毎回サーバーに確認させる（更新が届かなくなるのを防ぐ）
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Service-Worker-Allowed: /
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/guide.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/parts.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sprites.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fungi.js
+  Cache-Control: public, max-age=0, must-revalidate

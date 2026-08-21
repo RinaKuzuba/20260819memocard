@@ -1,12 +1,15 @@
 /* 暗記カード — オフライン用 Service Worker
    方針：キャッシュ優先で即起動し、更新は裏で取得して次回以降に反映する。
    アプリを更新したら、下の VERSION の数字を必ず1つ上げること。 */
-const VERSION = "2";
+const VERSION = "13";
 const CACHE = "memocard-v" + VERSION;
 
 const ASSETS = [
   "./",
   "./index.html",
+  "./sprites.js",
+  "./parts.js",
+  "./fungi.js",
   "./guide.html",
   "./manifest.webmanifest",
   "./icon-192.png",
