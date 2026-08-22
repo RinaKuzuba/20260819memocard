@@ -192,8 +192,16 @@ label.f textarea{min-height:82px;resize:vertical;line-height:1.6}
 .dexcell.locked{display:flex;align-items:center;justify-content:center;min-height:56px;opacity:.4}
 .dexcell .q{font-size:14px;color:var(--sub);margin:0;letter-spacing:.1em}
 .spritepick{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
-.spritepick button{border:2px solid var(--line);border-radius:10px;background:var(--ink);padding:5px;
-  width:56px;cursor:pointer}
+.spritepick button{position:relative;border:2px solid var(--line);border-radius:10px;background:var(--ink);
+  padding:5px 5px 7px;width:62px;cursor:pointer}
+/* 千社札：縦書きの細長い紙片を左肩に貼る */
+.spritepick .fuda{position:absolute;left:-5px;top:6px;
+  writing-mode:vertical-rl;   /* upright を指定すると「ー」が横倒しのまま残るので使わない */
+  background:#F5EFE0;color:#26201A;border:1px solid #8C6A4A;border-radius:2px;
+  font-family:var(--mincho);font-size:9px;letter-spacing:.02em;line-height:1;
+  padding:4px 2px;box-shadow:1px 1px 3px rgba(0,0,0,.5);transform:rotate(-3deg);
+  max-height:calc(100% - 14px);overflow:hidden;white-space:nowrap}
+.spritepick button[aria-selected=true] .fuda{background:#FFF6D8;border-color:#B03A2E;color:#7A1F16}
 .spritepick button[aria-selected=true]{border-color:var(--marker);background:#243A57}
 .spritepick img{display:block;width:100%;height:auto;image-rendering:pixelated}
 
@@ -546,7 +554,7 @@ function loadDeck(obj, fromFile){
    ・主張「大」は1体につき1つまで。2つめは同系統の中サイズへ落とす
    ---------------------------------------- */
 const GROW_ORDER = ["head","shoulder","foot","head","shoulder","foot","head","shoulder","foot"];
-const SPRITE_KEYS = Object.keys(SPRITES);
+const SPRITE_KEYS = SPRITE_ORDER;
 
 function newCreature(prevSprite){
   const pool = SPRITE_KEYS.filter(k => k !== prevSprite);
@@ -822,9 +830,10 @@ function viewDex(){
         </div></div>
       ${c.steps === 0
         ? `<p class="hint" style="margin:10px 0 6px">キノコを生やす人を選べます</p>
-           <div class="spritepick">${Object.keys(SPRITES).map(k =>
+           <div class="spritepick">${SPRITE_ORDER.map(k =>
               `<button data-a="pickspr" data-k="${k}" aria-selected="${c.sprite === k}">
-                <img src="${SPRITES[k]}" alt=""></button>`).join("")}</div>`
+                <img src="${SPRITES[k]}" alt="">
+                <span class="fuda">${esc(NICK[k] || POSE[k])}</span></button>`).join("")}</div>`
         : `<p class="hint" style="margin-top:10px">キノコが生えている間は、人を変えられません。<br>
            収穫したあと、また選べるようになります。</p>`}
       </div>`;
