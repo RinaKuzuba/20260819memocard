@@ -582,6 +582,7 @@ function creatureSvg(c, boxW, maxH){
   const R = used.includes("head") ? HEAD_ROOM : 6;
   const B = used.includes("foot") ? FOOT_ROOM : 6;
   const X = used.length ? SIDE_ROOM : 4;
+  if(c.sprite === TEACHER) mush += shineOverlay(A, c.seed, c.steps, GROW_ORDER.length);
   const vw = A.w + X * 2, vh = A.h + R + B;
   // 幅と高さの両方に収まる倍率。キャラクターは縦長なので高さ側で決まることが多い
   const k = Math.min(boxW / vw, (maxH || 9999) / vh);
@@ -684,7 +685,7 @@ function answer(ok){
     const got = doHarvest(c);
     garden.creature = newCreature(c.sprite);   // 振り出しに戻る
     saveGarden();
-    showHarvest(got.sp, got.count);
+    showHarvest(got.sp, got.count, c.sprite === TEACHER);
   }else if(grew){
     saveGarden();
     toast("キノコが育った");
@@ -842,14 +843,22 @@ function viewDex(){
     <p class="hint" style="margin-top:12px">図鑑と育てているキノコは<b>すべての教科で共通</b>です。この端末に保存され、教科ファイルには入りません。<br>${FUNGI_WARNING}</p></div>`;
   return h;
 }
-function showHarvest(sp, count){
+const TEACHER_LINES = [
+  "担任はますますツヤツヤになった",
+  "担任の肌がやたらと輝いている",
+  "担任だけ妙に元気そうだ",
+  "担任は何も説明してくれない"
+];
+function showHarvest(sp, count, wasTeacher){
   const L = CLS_LABEL[sp.cls];
+  const teacherLine = wasTeacher ? TEACHER_LINES[Math.floor(Math.random() * TEACHER_LINES.length)] : "";
   document.getElementById("popName").textContent = "キノコを収穫しました";
   document.getElementById("popNote").innerHTML =
     `<b style="color:var(--text);font-size:16px">${esc(sp.name)}</b>
      <span style="color:${L.color};font-weight:700">［${L.text}］</span><br>
      <b style="color:var(--marker);font-size:20px">${count}本</b> 採れました<br>
      <span style="font-size:11px">${esc(sp.note)}</span><br>
+     ${teacherLine ? `<span style="font-size:11px;color:var(--marker)">${teacherLine}</span><br>` : ""}
      <span style="font-size:10.5px;opacity:.75">${FUNGI_WARNING}</span>`;
   document.getElementById("pop").classList.add("on");
   bind();
