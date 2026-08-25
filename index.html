@@ -165,6 +165,10 @@ label.f textarea{min-height:82px;resize:vertical;line-height:1.6}
 .growline .gl-bar i{display:block;height:100%;background:var(--marker);width:0;transition:width .4s}
 .growline.first{border-color:rgba(255,226,75,.45)}
 .growline .gl-t2{font-size:11px;color:var(--marker);line-height:1.6}
+.devlink{text-align:center;margin:18px 0 4px}
+.devlink a{font-size:10.5px;color:var(--sub);text-decoration:none;
+  border-bottom:1px dotted rgba(255,255,255,.25);padding-bottom:1px}
+.devlink a:hover{color:var(--text)}
 .lead2{font-size:11.5px;color:var(--sub);line-height:1.85;margin:0 0 12px}
 .lead2 b{color:var(--text)}
 .growpanel .growrow{display:flex;align-items:center;gap:14px}
@@ -1016,7 +1020,8 @@ function viewSet(){
     <p class="hint">${FSA
       ? "この端末ではファイルへ直接上書きできます。"
       : "この端末では上書き保存ができないため、書き出すたびに新しいファイルがダウンロードされます。学習内容自体はこの端末のブラウザに自動保存されています。"}
-      <br>ブラウザのデータを消すと端末内の保存も消えます。定期的にファイルへ書き出してください。</p></div>`;
+      <br>ブラウザのデータを消すと端末内の保存も消えます。定期的にファイルへ書き出してください。</p></div>
+  <p class="devlink"><a href="./capture.html">写真から問題をつくる（問題を用意する人向け）</a></p>`;
 }
 
 /* ---------- イベント ---------- */
